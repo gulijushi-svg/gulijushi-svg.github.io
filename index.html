@@ -70,6 +70,18 @@
   .feat{background:var(--bg);border-radius:10px;padding:12px 14px}
   .feat b{display:block;font-size:14px;margin-bottom:3px}
   .feat span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+  .gallery-note{color:var(--muted);font-size:12.5px;line-height:1.7;margin:-4px 0 16px}
+  .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .shot{min-width:0}
+  .shot img{
+    display:block;width:100%;height:auto;border-radius:14px;
+    border:1px solid var(--line);background:var(--bg);
+    box-shadow:0 8px 22px rgba(23,75,142,.10);
+  }
+  .shot figcaption{margin-top:9px;font-size:13px;font-weight:700;line-height:1.45}
+  .shot p{margin-top:3px;color:var(--muted);font-size:11.5px;line-height:1.55}
+  @media (max-width:720px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:440px){.shots{grid-template-columns:1fr}}
   ol.steps{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}
   ol.steps b{color:var(--ink)}
   footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;margin-top:8px}
@@ -109,6 +121,43 @@
       <div class="feat"><b>喝水洗衣</b><span>扫码启动饮水机、洗衣机，告别排队找码</span></div>
       <div class="feat"><b>宿舍电费</b><span>剩余电量随时查，电量过低自动提醒</span></div>
       <div class="feat"><b>成绩查询</b><span>按学期看成绩、均分、绩点和总学分</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>功能截图</h2>
+    <p class="gallery-note">以下为泥石 v1.0.1 离线演示版截图，课程、成绩、设备和宿舍信息均为虚构。</p>
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/nishi-1.0.1-schedule.png" alt="课表页面，展示周课程安排与今日课程" width="1080" height="2400" loading="lazy" decoding="async">
+        <figcaption>课表与今日课程</figcaption>
+        <p>周课表、调课提醒与课程详情一屏查看</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/nishi-1.0.1-water.png" alt="校园饮水服务页面，展示设备启动与扫码绑定" width="1080" height="2400" loading="lazy" decoding="async">
+        <figcaption>校园饮水</figcaption>
+        <p>扫码绑定饮水机，查看设备并启动接水</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/nishi-1.0.1-wash.png" alt="自助洗衣页面，展示附近设备与空闲状态" width="1080" height="2400" loading="lazy" decoding="async">
+        <figcaption>自助洗衣</figcaption>
+        <p>查找附近洗衣机，扫码选择洗衣模式</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/nishi-1.0.1-electricity.png" alt="宿舍电费页面，展示剩余电量与低电量提醒" width="1080" height="2400" loading="lazy" decoding="async">
+        <figcaption>宿舍电费</figcaption>
+        <p>剩余电量、用电量与低电量提醒</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/nishi-1.0.1-learning.png" alt="学习页面，展示成绩和教务工具入口" width="1080" height="2400" loading="lazy" decoding="async">
+        <figcaption>学习与教务工具</figcaption>
+        <p>成绩、考试、通知、选课与 PDF 导出</p>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/nishi-1.0.1-grades.png" alt="成绩查询页面，展示加权均分、绩点和课程成绩" width="1080" height="2400" loading="lazy" decoding="async">
+        <figcaption>成绩查询</figcaption>
+        <p>按学期查看加权均分、绩点、学分与明细</p>
+      </figure>
     </div>
   </div>
 
