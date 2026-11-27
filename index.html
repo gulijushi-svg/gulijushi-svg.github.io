@@ -58,7 +58,7 @@
   .btn .name{font-size:17px;font-weight:700}
   .btn .sub{font-size:13px;opacity:.85;margin-top:2px}
   .btn .arrow{font-size:20px;font-weight:700}
-  .btn-gitee{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(23,75,142,.25)}
+  .btn-proxy{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(23,75,142,.25)}
   .btn-github{background:#24292f;color:#fff}
   @media (prefers-color-scheme: dark){.btn-github{background:#30363d}}
   .badge{
@@ -82,20 +82,20 @@
     <img class="logo" src="logo.png" alt="泥石 App 图标">
     <h1>泥石 <span class="en">Nishi</span></h1>
     <p class="tagline">郑州师范学院校园生活 App<br>课表 · 喝水 · 洗衣 · 电费 · 成绩，一个 App 搞定</p>
-    <div class="meta" id="meta">当前版本 v1.0.0 · 约 12.8 MB · Android 8.0 及以上</div>
+    <div class="meta" id="meta">当前版本 v1.0.1 · 约 12.8 MB · Android 8.0 及以上</div>
   </header>
 
   <div class="card">
-    <a class="btn btn-gitee" id="btn-gitee" href="https://gitee.com/gulijushi/nishi/releases">
+    <a class="btn btn-proxy" id="btn-proxy" href="https://gh-proxy.com/https://github.com/gulijushi-svg/nishi/releases/download/v1.0.1/nishi-1.0.1-wash-login-fix-release.apk">
       <span>
-        <span class="name">从 Gitee 下载</span><span class="badge">国内推荐</span>
-        <div class="sub" id="sub-gitee">国内节点，速度快</div>
+        <span class="name">加速下载</span><span class="badge">国内推荐</span>
+        <div class="sub" id="sub-proxy">经加速节点下载，速度快</div>
       </span>
       <span class="arrow">↓</span>
     </a>
-    <a class="btn btn-github" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.0.0/nishi-1.0.0-release.apk">
+    <a class="btn btn-github" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.0.1/nishi-1.0.1-wash-login-fix-release.apk">
       <span>
-        <span class="name">从 GitHub 下载</span>
+        <span class="name">从 GitHub 直连下载</span>
         <div class="sub" id="sub-github">海外节点 / 备用线路</div>
       </span>
       <span class="arrow">↓</span>
@@ -128,8 +128,10 @@
 </div>
 
 <script>
-// 页面打开后自动向 GitHub / Gitee 的公开接口读取最新发行版，
-// 把按钮换成安装包直达链接并刷新版本信息；读取失败时保留上面的默认链接。
+// 页面打开后自动向 GitHub 公开接口读取最新发行版，
+// 把两个按钮换成最新版安装包链接并刷新版本信息；读取失败时保留上面的默认链接。
+// 「加速下载」= gh-proxy.com 前缀 + GitHub 最新版直达链接。
+var PROXY_PREFIX = 'https://gh-proxy.com/';
 function fmtSize(bytes){
   if(!bytes) return '';
   return (bytes/1048576).toFixed(1).replace(/\.0$/,'') + ' MB';
@@ -140,36 +142,20 @@ function fmtDate(iso){
   return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
 }
 (function(){
-  // GitHub
   fetch('https://api.github.com/repos/gulijushi-svg/nishi/releases/latest')
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(rel){
       var apk = (rel.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
       if(apk){
         document.getElementById('btn-github').href = apk.browser_download_url;
+        document.getElementById('btn-proxy').href = PROXY_PREFIX + apk.browser_download_url;
         document.getElementById('sub-github').textContent =
           rel.tag_name + ' · ' + fmtSize(apk.size) + ' · ' + fmtDate(rel.published_at) + ' 更新';
+        document.getElementById('sub-proxy').textContent =
+          rel.tag_name + ' · ' + fmtSize(apk.size) + ' · 经加速节点下载，速度快';
       }
       var meta = document.getElementById('meta');
       meta.textContent = '当前版本 ' + rel.tag_name + ' · 约 ' + (apk ? fmtSize(apk.size) : '12.8 MB') + ' · Android 8.0 及以上';
-    })
-    .catch(function(){});
-  // Gitee
-  fetch('https://gitee.com/api/v5/repos/gulijushi/nishi/releases/latest')
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(rel){
-      return fetch('https://gitee.com/api/v5/repos/gulijushi/nishi/releases/' + rel.id + '/attach_files')
-        .then(function(r){ return r.json(); })
-        .then(function(files){
-          var apks = (files||[]).filter(function(a){ return /\.apk$/i.test(a.name); });
-          // 同一发行版里若有多个 APK，优先名字带 release 的新包
-          var apk = apks.filter(function(a){ return /release/i.test(a.name); })[0] || apks[0];
-          if(apk){
-            document.getElementById('btn-gitee').href = apk.browser_download_url;
-            document.getElementById('sub-gitee').textContent =
-              rel.tag_name + ' · ' + fmtSize(apk.size) + ' · 国内节点，速度快';
-          }
-        });
     })
     .catch(function(){});
 })();
