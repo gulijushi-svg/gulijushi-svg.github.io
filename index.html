@@ -1,166 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>泥石 Nishi · 下载</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<meta name="description" content="泥石 — 郑州师范学院校园生活 App：课表、喝水、洗衣、电费、成绩，一个 App 搞定。">
-<style>
-  :root{
-    --brand:#174B8E;
-    --brand-dark:#123B73;
-    --ink:#1a2233;
-    --muted:#5b6a82;
-    --bg:#f4f7fb;
-    --card:#ffffff;
-    --line:#dde5ef;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --ink:#e8edf5;
-      --muted:#9fb0c7;
-      --bg:#0d1522;
-      --card:#16233a;
-      --line:#263850;
-    }
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg);color:var(--ink);
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:48px 20px 40px}
-  header{text-align:center;margin-bottom:32px}
-  .logo{
-    width:84px;height:84px;margin:0 auto 16px;border-radius:20px;display:block;
-    box-shadow:0 10px 24px rgba(23,75,142,.28);
-  }
-  h1{font-size:30px;letter-spacing:.5px}
-  h1 .en{color:var(--brand);font-weight:600}
-  .tagline{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.6}
-  .meta{
-    margin-top:14px;display:inline-block;padding:5px 14px;border-radius:999px;
-    background:var(--card);border:1px solid var(--line);
-    color:var(--muted);font-size:13px;
-  }
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:24px 20px;margin-bottom:16px;
-  }
-  .btn{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    text-decoration:none;border-radius:12px;padding:16px 18px;margin-bottom:12px;
-    transition:transform .08s ease, box-shadow .08s ease;
-  }
-  .btn:active{transform:scale(.99)}
-  .btn:last-child{margin-bottom:0}
-  .btn .name{font-size:17px;font-weight:700}
-  .btn .sub{font-size:13px;opacity:.85;margin-top:2px}
-  .btn .arrow{font-size:20px;font-weight:700}
-  .btn-proxy{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(23,75,142,.25)}
-  .btn-github{background:#24292f;color:#fff}
-  @media (prefers-color-scheme: dark){.btn-github{background:#30363d}}
-  .badge{
-    display:inline-block;background:#fff;color:var(--brand);
-    font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px;
-  }
-  h2{font-size:16px;margin-bottom:14px}
-  .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .feat{background:var(--bg);border-radius:10px;padding:12px 14px}
-  .feat b{display:block;font-size:14px;margin-bottom:3px}
-  .feat span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
-  ol.steps{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}
-  ol.steps b{color:var(--ink)}
-  footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;margin-top:8px}
-  footer a{color:var(--brand);text-decoration:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#174B8E">
+  <meta name="description" content="郑州师范学院课表。登录教务后导入课程，并订阅到苹果日历。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="泥石">
+  <meta name="referrer" content="no-referrer">
+  <title>泥石</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="logo" src="logo.png" alt="泥石 App 图标">
-    <h1>泥石 <span class="en">Nishi</span></h1>
-    <p class="tagline">郑州师范学院校园生活 App<br>课表 · 喝水 · 洗衣 · 电费 · 成绩，一个 App 搞定</p>
-    <div class="meta" id="meta">当前版本 v1.0.1 · 约 12.8 MB · Android 8.0 及以上</div>
-  </header>
-
-  <div class="card">
-    <a class="btn btn-proxy" id="btn-proxy" href="https://gh-proxy.com/https://github.com/gulijushi-svg/nishi/releases/download/v1.0.1/nishi-1.0.1-wash-login-fix-release.apk">
-      <span>
-        <span class="name">加速下载</span><span class="badge">国内推荐</span>
-        <div class="sub" id="sub-proxy">经加速节点下载，速度快</div>
-      </span>
-      <span class="arrow">↓</span>
-    </a>
-    <a class="btn btn-github" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.0.1/nishi-1.0.1-wash-login-fix-release.apk">
-      <span>
-        <span class="name">从 GitHub 直连下载</span>
-        <div class="sub" id="sub-github">海外节点 / 备用线路</div>
-      </span>
-      <span class="arrow">↓</span>
-    </a>
+  <div id="app">
+    <main class="login">
+      <p class="muted">正在打开泥石…</p>
+    </main>
   </div>
-
-  <div class="card">
-    <h2>功能一览</h2>
-    <div class="feats">
-      <div class="feat"><b>课表同步</b><span>直连教务系统导入课表，上课提醒不迟到</span></div>
-      <div class="feat"><b>喝水洗衣</b><span>扫码启动饮水机、洗衣机，告别排队找码</span></div>
-      <div class="feat"><b>宿舍电费</b><span>剩余电量随时查，电量过低自动提醒</span></div>
-      <div class="feat"><b>成绩查询</b><span>按学期看成绩、均分、绩点和总学分</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>安装方法</h2>
-    <ol class="steps">
-      <li>点上方按钮下载 <b>APK 安装包</b></li>
-      <li>打开下载的文件，系统提示时允许<b>「安装未知应用」</b></li>
-      <li>点<b>安装</b>，完成后打开泥石，按引导登录教务即可</li>
-    </ol>
-  </div>
-
-  <footer>
-    本应用为郑州师范学院学生自制，与学校官方无关<br>
-    源码：<a href="https://github.com/gulijushi-svg/nishi">GitHub</a> · <a href="https://gitee.com/gulijushi/nishi">Gitee</a>
-  </footer>
-</div>
-
-<script>
-// 页面打开后自动向 GitHub 公开接口读取最新发行版，
-// 把两个按钮换成最新版安装包链接并刷新版本信息；读取失败时保留上面的默认链接。
-// 「加速下载」= gh-proxy.com 前缀 + GitHub 最新版直达链接。
-var PROXY_PREFIX = 'https://gh-proxy.com/';
-function fmtSize(bytes){
-  if(!bytes) return '';
-  return (bytes/1048576).toFixed(1).replace(/\.0$/,'') + ' MB';
-}
-function fmtDate(iso){
-  if(!iso) return '';
-  var d = new Date(iso);
-  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
-}
-(function(){
-  fetch('https://api.github.com/repos/gulijushi-svg/nishi/releases/latest')
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(rel){
-      var apk = (rel.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
-      if(apk){
-        document.getElementById('btn-github').href = apk.browser_download_url;
-        document.getElementById('btn-proxy').href = PROXY_PREFIX + apk.browser_download_url;
-        document.getElementById('sub-github').textContent =
-          rel.tag_name + ' · ' + fmtSize(apk.size) + ' · ' + fmtDate(rel.published_at) + ' 更新';
-        document.getElementById('sub-proxy').textContent =
-          rel.tag_name + ' · ' + fmtSize(apk.size) + ' · 经加速节点下载，速度快';
-      }
-      var meta = document.getElementById('meta');
-      meta.textContent = '当前版本 ' + rel.tag_name + ' · 约 ' + (apk ? fmtSize(apk.size) : '12.8 MB') + ' · Android 8.0 及以上';
-    })
-    .catch(function(){});
-})();
-</script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
