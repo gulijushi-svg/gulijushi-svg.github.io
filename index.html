@@ -2,608 +2,575 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>泥石 Nishi · 郑州师范学院校园助手</title>
+<meta name="description" content="泥石 Nishi 是郑州师范学院学生开发的非官方校园助手。查课表、看待办、接水洗衣，下载 Android、iOS 应用和 iPhone 校园快捷指令。">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
-<meta name="description" content="泥石 Nishi 是郑州师范学院学生开发的非官方校园助手。在这里查看校园功能，下载 Android、iOS 应用和校园喝水洗衣快捷指令。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#dcefff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1932">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0e12">
 <style>
+/* Apple devices use installed system typography. The local OFL subset is a
+   fallback for Chinese only; other scripts keep the platform UI font. */
+@font-face {
+  font-family:"Nishi SC"; font-weight:100 900; font-style:normal; font-display:swap;
+  src:url("assets/nishi-sc.woff2") format("woff2");
+  unicode-range:U+2018-201D,U+2026,U+2E80-9FFF,U+FF00-FFEF;
+}
 :root {
-  --paper:#fff; --ink:#0c1c39; --blue:#1056e4; --soft:#425674; --muted:#475d78;
-  --tint:#f4f8ff; --button:#1056e4; --sun:#ffb11a;
-  --sky:linear-gradient(118deg,#edf8ff 1%,#deefff 42%,#acd8ff 85%);
-  --horizon:url('assets/horizon.svg'); --wash:#1d1d21;
-  --gutter:clamp(1.35rem,5.8vw,6rem);
-  --gap:clamp(4.5rem,7.5vw,7.4rem);
+  --paper:#fff; --ink:#14171d; --muted:#515867; --quiet:#616976;
+  --line:#dfe3e9; --surface:#f4f6f9; --bar:rgb(255 255 255 / 88%);
+  --blue:#055fcb; --action:#0865dc; --hover:#0056c5; --on-action:#fff; --ice:#edf6ff;
+  --glow:#d5eaff; --shine:linear-gradient(116deg,#0752bf 5%,#1678e9 58%,#1094da);
+  --gutter:clamp(1.35rem,6vw,6rem);
+  --chapter:clamp(4.5rem,8vw,7.5rem);
+  --space:clamp(1.8rem,3vw,2.8rem);
 }
 * { box-sizing:border-box; margin:0; padding:0 }
-body { background:var(--paper); color:var(--ink); font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; -webkit-font-smoothing:antialiased; overflow-wrap:anywhere }
-img,svg { display:block }
-a,button { color:inherit; text-decoration:none; font:inherit }
-button { border:0; background:none; cursor:pointer }
-:focus-visible { outline:3px solid currentColor; outline-offset:4px }
-a:focus-visible,button:focus-visible { box-shadow:0 0 0 6px #317aff }
+html { scroll-padding-block-start:5rem; -webkit-text-size-adjust:100% }
+body {
+  color:var(--ink); background:var(--paper);
+  font:400 1rem/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Nishi SC","Segoe UI Variable","Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+  overflow-wrap:anywhere;
+}
+a,button { color:inherit; text-decoration:none; font:inherit; cursor:pointer }
+button { border:none; background:none }
+a,button,.brand,.bar,nav,.actions,.section-heading,.platform h3,.folder,footer .wrap,footer .wrap>div {
+  display:flex; align-items:center;
+}
+svg,img { display:block }
+.icon { flex-shrink:0; width:1.08em; height:1.08em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+h1,h2,h3 { text-wrap:balance; line-height:1.2; letter-spacing:-.025em; font-weight:645 }
+h2 { font-size:clamp(2rem,3.8vw,3.375rem) }
+h3 { font-size:clamp(1.35rem,1.95vw,1.8rem) }
+p,dd,li { text-wrap:pretty }
+::selection { background:#135dc1; color:#fff }
+:focus-visible { outline:3px solid var(--blue); outline-offset:5px; border-radius:.45rem }
 [hidden] { display:none!important }
-::selection { color:white; background:#0f52d5 }
-[id] { scroll-margin-top:2rem }
-.frame { width:min(calc(100% - var(--gutter) * 2),73rem); margin:auto }
-.row,.brand,nav,.cta,.label,.actions,.btn,.platform,.scene-choice,.intro-link { display:flex; align-items:center }
-.row { justify-content:space-between; gap:1rem; flex-wrap:wrap }
-h1,h2,h3,h4 { line-height:1.22; letter-spacing:-.026em; text-wrap:balance }
-h2 { font-size:clamp(2rem,3.6vw,3.35rem); font-weight:800 }
-.icon { width:1.3em; height:1.3em; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
-.label { gap:.65rem; font-weight:650; font-size:.96rem; color:var(--soft); letter-spacing:.03em }
-.label .icon { width:1.65em; height:1.65em; color:var(--blue); stroke-width:1.65 }
-.top { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 20% 80%,#fff,transparent 55%),var(--sky) }
-.top::before { content:""; position:absolute; inset:auto 0 -1px; height:14rem; background:linear-gradient(transparent,var(--paper)); z-index:-2 }
-.top::after { content:""; position:absolute; inset:auto 0 -1px; height:min(27vw,26rem); background:var(--horizon) center bottom/100% 100% no-repeat; z-index:-1; pointer-events:none }
-header { min-height:5.9rem; border-bottom:1px solid #2e62af24 }
-.brand { font-size:1.32rem; font-weight:850; letter-spacing:-.045em; gap:.4rem; white-space:nowrap }
-.brand img { margin-left:-.35rem; width:3rem; height:3rem }
-.brand span { font-family:Arial,sans-serif; font-size:1.12em; letter-spacing:-.055em; font-weight:800 }
-nav { gap:clamp(1.25rem,3.3vw,3.25rem) }
-nav a,footer a { display:inline-flex; align-items:center; min-height:44px; gap:.4rem; font-weight:550; font-size:.94rem }
-nav .source { border-left:1px solid #6786a764; min-height:44px; padding-inline-start:clamp(1.2rem,3vw,3rem) }
-.source .icon { width:1.4rem; height:1.4rem }
-.hero { display:grid; position:relative; grid-template-columns:48% 52%; align-items:center; padding:1.3rem 0 3.6rem }
-.pitch { position:relative; z-index:2; justify-self:start; padding-block:1.5rem }
-.pitch .label { font-size:clamp(.86rem,1.1vw,1rem); color:var(--soft) }
-.pitch .label svg { width:2.25rem; height:auto }
-h1 { font-size:clamp(3rem,6.15vw,5.6rem); font-weight:900; letter-spacing:-.025em; line-height:1.16; margin:.27em 0 .46em -.03em; -webkit-text-stroke:.015em }
-h1 span { position:relative; display:inline-block; color:var(--blue) }
-h1 svg { position:absolute; width:52%; bottom:-.22em; left:41%; color:var(--sun) }
-.lead { color:var(--soft); font-size:clamp(1rem,1.4vw,1.18rem); line-height:1.84; letter-spacing:.01em }
-.pitch .note { color:var(--soft) }
-.actions { margin:1.8rem 0 .95rem; gap:clamp(1rem,2vw,2rem); flex-wrap:wrap }
-.cta,.intro-link { gap:.7rem; min-height:3.65rem; font-weight:650; font-size:1.04rem; white-space:nowrap }
-.cta { color:#fff; background:var(--button); justify-content:center; padding:.9rem 1.8rem; border-radius:99px; box-shadow:0 9px 24px #1156de27, inset 0 1px 0 #ffffff32 }
-.intro-link { font-size:.98rem; gap:.45rem }
-.intro-link .icon { width:1em; height:1em }
-.short-mark { width:1.35em; height:1.45em }
-.note { color:var(--muted); font-size:.84rem; line-height:1.75 }
-.stage { position:relative; width:104%; aspect-ratio:1; isolation:isolate; pointer-events:none; margin-left:1% }
-.dial { position:absolute; inset:-3%; width:106%; height:106%; z-index:-1; color:#fff }
-.sun { position:absolute; top:12%; left:11%; width:78%; height:78%; border-radius:50%; background:linear-gradient(155deg,#fffae4 8%,#ffe7b0 46%,#ffbb7c 78%,#ffb08c); box-shadow:0 -15px 58px #fff5cd66; z-index:-2 }
-.plane { position:absolute; top:1%; right:-3%; width:47%; z-index:-1; overflow:visible; color:#2574e8 }
-.phone { position:relative; aspect-ratio:752/1632; padding:2.13%; border-radius:13%/6%; background:linear-gradient(135deg,#414e62 0%,#c5ccd7 9%,#485060 14%,#1b2230 27%,#777e8b 53%,#c9d3dc 58%,#4a5561 63%,#222a32 82%,#9aa8ba 98%); box-shadow:inset 0 0 0 1px #394454,inset 0 0 0 2px #ffffff3d,0 2px 2px #142d506e,0 13px 19px -9px #14346750,0 28px 48px -12px #0d31605e }
-.phone::before { content:""; position:absolute; inset:1.05% 2.3%; border-radius:12.2%/5.55%; box-shadow:0 0 0 .25em #090d13,0 0 0 .34em #1a2029; pointer-events:none }
-.phone img { width:100%; height:100%; border-radius:12%/5.4%; position:relative }
-.hero-phone { position:absolute; width:43%; top:3.5%; left:31%; padding:.915%; transform:rotate(8deg); font-size:clamp(.55rem,1vw,.89rem) }
-.hero-phone::after { content:""; position:absolute; top:21%; width:1%; height:11%; right:-.55%; border-radius:0 3px 3px 0; background:linear-gradient(#e4efff,#727f90 6%,#3a4758 92%,#acb8c6); box-shadow:0 5.5rem 0 #3b4552 }
-.peek { position:absolute; width:53%; top:65%; left:-1%; aspect-ratio:974/228; background:var(--wash); border-radius:6%/24%; transform:rotate(-6deg); overflow:hidden; box-shadow:0 0 0 1px #ffffff78,0 10px 18px -8px #0a254f38,0 25px 48px -15px #0b254f68 }
-.peek img { position:absolute; width:110.883%; height:auto; transform:translate(-4.9074%,-59.7083%) }
-.peek::after { content:"空闲"; position:absolute; right:4%; top:50%; transform:translateY(-50%); font-size:clamp(.72rem,1.15vw,1.08rem); line-height:1.35; font-weight:700; color:#81f3dc; background:var(--wash); padding:.15em .3em; border-radius:.4em }
-#downloads { padding-block:clamp(2rem,4vw,4.5rem) var(--gap) }
-.section-head { align-items:baseline; gap:.55rem 1.5rem }
-.meta { color:var(--soft); font-size:.94rem; font-variant-numeric:tabular-nums }
-.platforms,.manual { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.6rem,6.4vw,6.3rem) }
-.platforms { margin-top:2.25rem }
-.download { display:grid; grid-template-rows:auto 1fr 1fr auto; gap:.6rem }
-.platform { font-size:clamp(1.44rem,2.3vw,1.85rem); gap:.58rem; font-weight:740; line-height:1.5; margin-bottom:.6rem }
-.platform svg { width:1.12em; height:1.12em; fill:currentColor }
-.platform small { font-size:.88rem; line-height:1.45; color:var(--muted); letter-spacing:0; font-weight:500; margin-left:auto }
-.btn { justify-content:space-between; gap:.65rem; min-height:5.6rem; padding:1rem 1.3rem; border-radius:1.15rem; background:var(--tint); line-height:1.45 }
-.btn-proxy { color:#fff; background:var(--button) }
-#btn-ios-sideload { background:#132749; color:white }
-.name { font-size:1.08rem; font-weight:680 }
-.badge { display:inline-block; font-size:.74rem; color:white; background:#ffffff1a; padding:.13em .56em; border:1px solid #ffffff45; border-radius:4em; margin-left:.6rem; vertical-align:.12em }
-.sub { font-size:.875rem; display:block; color:var(--soft); margin-top:.22rem }
-.btn-proxy .sub { color:#f4f7ff }
-.arrow { width:1.45rem; height:1.45rem; flex-shrink:0 }
-.install-link { display:inline-flex; gap:.3rem; padding-block:.6rem; min-height:44px; align-items:center; font-size:.93rem; font-weight:650; color:var(--blue) }
-#features { padding-block:var(--gap); color:#0c1c39; background:linear-gradient(125deg,#eaf3ff 2%,#c9e6ff 100%); position:relative; isolation:isolate; overflow:hidden }
-#features[data-scene=noon] { background:linear-gradient(125deg,#f3fcfa,#c0f0e9 93%) }
-#features[data-scene=night] { color:#fff; background:linear-gradient(120deg,#152443 5%,#1d3669 75%,#3e4995) }
-.switcher { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap }
-.scene-choice { min-height:3.4rem; gap:.48rem; padding:.64rem 1.15rem; font-size:.95rem; border-radius:5rem; font-weight:600 }
-.scene-choice time { font-family:Arial,sans-serif; font-size:1.07em; letter-spacing:-.03em; font-variant-numeric:tabular-nums }
-.scene-choice[aria-pressed=true] { color:#fff; background:#0c1c39 }
-[data-scene=night] .scene-choice[aria-pressed=true] { color:#0c1c39; background:#fff }
-.scene { margin-top:3rem; display:grid; grid-template-columns:48% 45%; gap:7%; align-items:center }
-.story-art { position:relative; align-self:stretch; isolation:isolate; overflow:hidden; border-radius:2rem; display:grid; justify-items:center; align-items:start; min-height:24rem; background:linear-gradient(150deg,#6fb9fa,#2167ca) }
-#noon .story-art { background:linear-gradient(150deg,#75d6e6,#14858e) }
-#night .story-art { background:linear-gradient(165deg,#102244,#5f67bd 78%,#f7bba4) }
-.story-art::before,.story-art::after { content:""; position:absolute; width:77%; aspect-ratio:1; border-radius:50%; top:21%; background:linear-gradient(156deg,#fff8c2,#ffb987); z-index:-1 }
-.story-art::after { width:91%; top:12%; background:none; border:1px solid #fff7 }
-#noon .story-art::before { background:linear-gradient(140deg,#fffed3,#fec353) }
-#night .story-art::before { background:linear-gradient(#d7e2ff,#bdb7ff) }
-.story-art time { z-index:-1; font:700 clamp(4rem,10.5vw,9rem)/1 Arial,sans-serif; letter-spacing:-.077em; position:absolute; inset:6.5% auto auto 5%; color:#ffffff57 }
-.story-art .phone { position:absolute; width:53%; padding:1.1%; margin-top:16%; transform:rotate(-7deg); font-size:clamp(.6rem,1.1vw,.95rem) }
-.story h3 { font-size:clamp(1.6rem,3.1vw,2.5rem); margin-bottom:1.5rem }
-.story dl { line-height:1.75 }
-.story dd + dt { margin-top:1rem }
-#night .story-art .phone { margin-top:0; top:50%; translate:0 -66% }
-#night .story-art time { display:none }
-.story dt { font-size:1.05rem; font-weight:720 }
-.story dd { margin-top:.12rem; color:#3d506b; text-wrap:pretty }
-[data-scene=night] #night dd,[data-scene=night] #night .note { color:#e2ecff }
-.story .note { margin-top:1.6rem; color:#435672 }
-#shortcuts { padding-block:var(--gap); display:grid; grid-template-columns:43% 49%; gap:8% }
-.short-head .short-mark { width:4.8rem; height:5.2rem; filter:drop-shadow(0 12px 10px #004dca23); margin-bottom:1.6rem }
-.short-head h2 { max-width:100%; font-size:clamp(1.85rem,3.65vw,3.1rem); margin-block:.34em .55em }
-.short-head p { text-wrap:balance; color:var(--soft); font-size:1.03rem }
-.folder-tip { display:flex; align-items:center; gap:.5rem; font-size:.94rem; margin-top:1.22rem; font-weight:600 }
-.folder-tip .icon { color:var(--blue); width:1.55rem; height:1.55rem }
-.short-head .cta { width:fit-content; margin-block:1.3rem .8rem; white-space:normal }
-#shortcuts h3,.install h3 { font-size:1.45rem }
-.steps { list-style:none; counter-reset:steps; margin-top:1.3rem; line-height:1.78; color:var(--soft) }
-.steps li { position:relative; counter-increment:steps; padding-left:2.7rem; text-wrap:pretty }
-.steps li + li { margin-top:1.05rem }
-.steps li::before { content:counter(steps); position:absolute; left:0; top:0; display:grid; place-items:center; width:1.86rem; height:1.86rem; border-radius:50%; color:var(--blue); background:var(--tint); font:700 .96rem Arial,sans-serif }
-.steps b { color:var(--ink) }
-#shortcuts .steps li:first-child { background:var(--tint); border-radius:1.2rem; padding:1.2rem 1.2rem 1.2rem 3.9rem; margin-inline-start:-1.2rem }
-#shortcuts .steps li:first-child::before { background:var(--button); color:#fff; left:1.2rem; top:1.2rem }
-code { color:var(--blue); font-family:ui-monospace,Consolas,monospace; font-weight:680; font-size:1.05em }
-#install { background:var(--tint); padding-block:clamp(3rem,6vw,5.3rem) }
-.manual { margin-top:2rem }
-.install .steps li::before { background:var(--paper) }
-footer { padding-block:2.2rem }
-footer p { text-wrap:balance; font-size:.9rem; color:var(--muted) }
-footer .row { gap:1.5rem }
+.wrap { width:min(100% - 2 * var(--gutter),70rem); margin-inline:auto }
+.chapter { padding-block:var(--chapter) }
+.button,.small-button {
+  justify-content:center; border-radius:99rem; gap:.55em; min-height:3.15rem;
+  padding:.68rem 1.45rem; background:var(--action); color:var(--on-action); font-weight:570;
+}
+.button .icon { stroke-width:2.15 }
+.text-link { min-height:2.75rem; color:var(--blue); gap:.2em; font-weight:530 }
+.text-link .icon { width:.92em; height:.92em; stroke-width:2.2 }
+
+/* The bar stays useful when arriving at a bookmarked download or guide. */
+header {
+  position:sticky; z-index:4; top:min(0px,100vh - 35rem); background:var(--bar); border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(165%) blur(20px); backdrop-filter:saturate(165%) blur(20px);
+}
+.bar { min-height:4.25rem; justify-content:space-between; gap:.8rem; flex-wrap:wrap }
+.brand { min-height:2.75rem; font-weight:680; font-size:1.23rem; letter-spacing:-.025em; gap:.36rem }
+.brand img { margin-left:-.31rem; width:2.65rem; height:auto; margin-right:.05rem }
+.brand span { font-weight:640; letter-spacing:-.035em }
+nav { gap:clamp(1.35rem,2.8vw,2.65rem); flex-wrap:wrap; font-size:.9rem; font-weight:480 }
+nav a,footer a { min-height:2.75rem; gap:.28em }
+nav .icon,footer .icon { width:.9em; height:.9em; stroke-width:2 }
+.small-button { min-height:2.15rem; padding:.4rem 1.1rem; font-size:.875rem }
+
+/* A single product composition. Screens are unmodified Android demo UI. */
+.hero {
+  overflow:hidden;
+  background:radial-gradient(ellipse 76% 62% at 50% 101%,var(--glow),transparent 100%),
+             linear-gradient(var(--paper) 34%,var(--ice));
+}
+.pitch { text-align:center; padding-top:clamp(3.1rem,5vw,5.25rem) }
+.eyebrow { font-size:clamp(1rem,1.45vw,1.1875rem); font-weight:540; line-height:1.4; letter-spacing:.035em }
+h1 {
+  margin-top:.8rem; font-size:clamp(2.45rem,7vw,5.75rem); letter-spacing:-.022em;
+  font-weight:625; line-height:1.15; padding-left:.52em;
+}
+h1 span { color:var(--blue) }
+@supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  h1 span { background:var(--shine); -webkit-background-clip:text; background-clip:text; color:transparent }
+}
+.lead {
+  max-width:100%; font-size:clamp(1.05rem,1.56vw,1.25rem); font-weight:425; color:var(--muted);
+  line-height:1.58; letter-spacing:.005em; margin:1.25rem auto 0; text-wrap:balance;
+}
+.actions { justify-content:center; gap:clamp(1.2rem,2.3vw,2.1rem); margin-top:1.85rem; font-size:1.06rem; flex-wrap:wrap }
+.showcase {
+  width:min(82vw,61rem); aspect-ratio:2.13; margin:clamp(3.5rem,4.8vw,4.5rem) auto 0;
+  position:relative; perspective:95rem;
+}
+.device {
+  position:absolute; aspect-ratio:720/1600; border-radius:14% / 6.3%;
+  background:#171b24;
+  box-shadow:0 0 0 5px #080a0d,0 0 0 6px #69717c,0 0 0 7px #d0d6db,
+             0 0 0 8px #737d89,0 1px 2px 9px #34404d,
+             0 20px 52px rgb(14 37 70 / 22%),0 45px 106px rgb(37 89 157 / 13%);
+}
+.device img { width:100%; height:auto; border-radius:inherit }
+.device::before {
+  content:""; position:absolute; inset:-9px; border-radius:calc(14% + 7px) / calc(6.3% + 7px);
+  border:1px solid rgb(255 255 255 / 52%); pointer-events:none;
+}
+.center { width:36%; top:0; left:32%; box-shadow:0 0 0 6px #090b0e,0 0 0 7px #6d7783,0 0 0 8px #f1f5fa,0 0 0 9px #596775,0 0 0 10px #283342,0 18px 24px 12px #02102740,0 30px 82px 16px #10203533 }
+.left,.right { width:30.5%; top:16%; transform-origin:50% 30% }
+.left { left:0; transform:rotateY(9deg) rotateZ(-4deg) }
+.right { right:0; transform:rotateY(-9deg) rotateZ(4deg) }
+
+/* Three scenes are also available in normal document flow without JS. */
+.section-heading { justify-content:space-between; gap:1.5rem; margin-bottom:var(--space); flex-wrap:wrap }
+.switcher { display:flex; background:var(--surface); padding:4px; border-radius:2rem; max-width:100% }
+.scene-choice {
+  min-height:2.8rem; justify-content:center; gap:.45em; color:var(--muted);
+  font-size:.94rem; line-height:1.35; font-weight:520; padding:.5rem 1.3rem; border-radius:2rem;
+}
+.scene-choice[aria-pressed=true] { background:var(--ink); color:var(--paper) }
+.scene-choice:focus-visible { z-index:1 }
+.scene { display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:clamp(2.5rem,6vw,5.5rem) }
+.scene:not([hidden])~.scene:not([hidden]) { margin-top:var(--space) }
+.story-art {
+  position:relative; background:linear-gradient(140deg,#d8ebff,#99ccfc 90%); overflow:hidden;
+  border-radius:clamp(1.6rem,2.55vw,2.35rem); aspect-ratio:1.08;
+  container-type:inline-size;
+}
+#noon .story-art { background:linear-gradient(140deg,#c7f6ea,#76d9d7) }
+#night .story-art { background:linear-gradient(150deg,#232e50,#6174b3) }
+.story-art time {
+  display:block; margin-top:4.85%; line-height:1; letter-spacing:-.059em; text-align:center;
+  font-size:clamp(4rem,10vw,9rem); font-size:24.5cqw; font-weight:590; color:#204d87;
+  font-variant-numeric:tabular-nums; padding-right:.075em;
+}
+#noon time { color:#185d63 }
+#night time { color:#dbe3ff }
+.story-art .device { width:58%; left:21%; top:34% }
+.copy { padding-right:3%; max-width:33rem }
+.copy h3 { font-size:clamp(1.65rem,2.6vw,2.35rem) }
+.copy p { font-size:clamp(1.02rem,1.45vw,1.22rem); font-weight:450; margin:.95rem 0 1.55rem; color:var(--muted) }
+dt { border-top:1px solid var(--line); padding-top:1.15rem; font-weight:640; margin-top:1.15rem }
+dd { color:var(--muted); margin-top:.2rem }
+.caption { margin-top:1.2rem; color:var(--quiet); font-size:.84rem; line-height:1.5 }
+
+/* Platform-specific install choices and versions remain normal links. */
+.download-section { padding-block:var(--chapter); background:var(--surface) }
+#meta { color:var(--muted); font-size:1rem; font-variant-numeric:tabular-nums }
+.platforms { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.2rem,2.4vw,2rem) }
+.platform {
+  padding:clamp(1.65rem,3vw,2.85rem); padding-bottom:clamp(1.2rem,2vw,1.85rem);
+  background:var(--paper); border-radius:1.65rem;
+}
+.platform h3 { font-size:clamp(1.85rem,2.65vw,2.25rem); font-weight:645; gap:.32em }
+.platform h3 svg { fill:currentColor; width:1em; height:1em }
+.platform p { margin:.5rem 0 1.7rem; color:var(--muted); font-size:.95rem }
+.package {
+  min-height:5.8rem; gap:.8rem; justify-content:space-between; border-top:1px solid var(--line);
+  line-height:1.45; padding:1.15rem 0; font-weight:590; font-size:1.12rem;
+}
+.package small { display:block; font-size:.87rem; margin-top:.26rem; font-weight:420; color:var(--muted) }
+.package .icon { width:2.45rem; height:2.45rem; padding:.6rem; border-radius:50%; background:var(--ice); color:var(--blue) }
+.platform .text-link { font-size:.94rem; margin-top:.5rem; width:fit-content }
+
+/* The local folder must be in place before the shortcut archive is used. */
+.shortcut-head { text-align:center }
+.shortcut-head .eyebrow { color:var(--blue); letter-spacing:-.015em; font-weight:590 }
+.shortcut-head h2 { margin-block:.8rem 1rem; padding-left:.45em }
+.shortcut-head>p:last-child { color:var(--muted); font-size:clamp(1rem,1.4vw,1.18rem); text-wrap:balance }
+.setup { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.6rem,4vw,4rem); margin-top:clamp(2.5rem,4.5vw,4.2rem); list-style:none; counter-reset:setup }
+.setup li { counter-increment:setup; position:relative; padding-top:1.1rem; border-top:1px solid var(--line) }
+.setup li::before { content:"0" counter(setup); font-size:1.12rem; font-weight:620; font-variant-numeric:tabular-nums; letter-spacing:-.035em; color:var(--blue) }
+.setup li>svg { position:absolute; width:2.65rem; top:.95rem; right:0 }
+.setup h3 { margin-top:1.05rem; font-size:clamp(1.23rem,1.6vw,1.42rem) }
+.setup p { margin-top:.8rem; color:var(--muted) }
+.setup strong { color:var(--ink); font-weight:620; display:inline-block }
+code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-.02em; font-size:.95em }
+.folder {
+  gap:1rem; justify-content:space-between; border-radius:.85rem; padding:.35rem .75rem .35rem 1rem;
+  min-height:3.35rem; background:var(--ice); color:var(--blue); font-size:1.15rem; margin-top:1rem; font-weight:600;
+}
+.folder code { user-select:all; -webkit-user-select:all }
+.folder button { flex-shrink:0; font-size:.875rem; min-height:2.5rem; padding:0 .5rem; font-weight:560 }
+.setup .warning { margin-top:.6rem; font-size:.93rem; color:var(--ink) }
+.setup .button { font-size:1rem; margin-top:1.35rem; width:fit-content; min-height:2.9rem; padding:.55rem 1.25rem }
+#install { border-top:1px solid var(--line) }
+#install h2 { margin-bottom:var(--space) }
+.manual { display:grid; grid-template-columns:1fr 2fr; border-top:1px solid var(--line); gap:1rem; padding-top:2rem }
+.manual+.manual { margin-top:2rem }
+.manual h3 { font-size:1.35rem; letter-spacing:-.02em }
+.manual ol { padding-left:1.4rem; color:var(--muted); max-width:44rem }
+.manual li+li { margin-top:.5rem }
+footer { background:var(--surface); color:var(--muted); font-size:.88rem; padding:1.3rem 0 }
+footer .wrap { justify-content:space-between; gap:.4rem 1.2rem; flex-wrap:wrap }
+footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
+
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#0c0e12; --ink:#f4f5f8; --muted:#b9c0ce; --quiet:#aeb6c3;
+    --line:#303641; --surface:#181b22; --bar:rgb(12 14 18 / 87%);
+    --blue:#81b9ff; --action:#0865dc; --hover:#0a5bc8; --ice:#192942;
+    --glow:#325880; --shine:linear-gradient(115deg,#76a7ff,#76dcff);
+  }
+  .platform { background:#222630 }
+  .story-art { background:linear-gradient(125deg,#253858,#4c7eb9) }
+  .story-art time { color:#d4e8ff }
+  #noon .story-art { background:linear-gradient(125deg,#0c414c,#257e8e) }
+  #noon time { color:#c1fff3 }
+}
+@media (max-width:55rem) {
+  .scene { gap:2.4rem; grid-template-columns:1fr 1fr }
+  .story-art { aspect-ratio:.82 }
+  .story-art .device { top:27%; width:66%; left:17% }
+  .copy { padding:0 }
+  .setup { grid-template-columns:1fr; gap:1.8rem }
+  .setup li { padding-left:12% }
+  .setup li::before { position:absolute; left:0; top:1rem }
+  .setup li>svg { width:2rem; top:.75rem }
+  .setup h3 { margin-top:0; padding-right:2.5rem }
+  .folder { width:min(100%,19rem) }
+}
+@media (max-width:45rem) {
+  .bar { min-height:3.55rem; gap:.4rem }
+  nav { font-size:.86rem; gap:1.15rem }
+  nav .wide { display:none }
+  .brand { font-size:1.1rem; gap:.25rem }
+  .brand img { width:2.35rem; margin-left:-.28rem }
+  .small-button { font-size:.86rem; padding:.35rem .92rem; min-height:2.25rem }
+  .pitch { padding-top:3.6rem }
+  .eyebrow { font-size:.985rem }
+  h1 { font-size:clamp(2.35rem,11.8vw,4rem); margin-top:.9rem }
+  .lead { max-width:100%; margin-top:1.15rem; font-size:clamp(1rem,4.4vw,1.1rem); padding-left:.48em }
+  .lead span { display:block }
+  .actions { margin-top:1.55rem; gap:1.35rem; font-size:1rem }
+  .button { padding:.58rem 1.15rem; min-height:2.85rem }
+  .showcase { width:min(149vw,49rem); aspect-ratio:1.62; left:50%; transform:translateX(-50%); margin:3.3rem 0 0 }
+  .center { width:39%; left:30.5% }
+  .left,.right { width:33%; top:13% }
+  .device { box-shadow:0 0 0 4px #080a0d,0 0 0 5px #8f9ba8,0 0 0 6px #e1e7f0,0 0 0 7px #394451,0 14px 46px 3px #13263847 }
+  .device::before { inset:-6px }
+  .section-heading { flex-direction:column; align-items:flex-start; gap:1.35rem }
+  .switcher { width:100% }
+  .scene-choice { flex:1 1 0%; font-size:.9rem; padding:.5rem .3rem }
+  .scene { grid-template-columns:minmax(0,1fr); gap:1.9rem }
+  .story-art { aspect-ratio:1.12 }
+  .story-art .device { top:36%; left:20%; width:60% }
+  .copy p { margin-bottom:1rem }
+  .copy h3 { font-size:1.65rem }
+  dt { margin-top:1rem; padding-top:.9rem }
+  .platforms { grid-template-columns:minmax(0,1fr) }
+  .download-section .section-heading { gap:.6rem }
+  .package { min-height:5.3rem; font-size:1.05rem }
+  .platform p,#meta { font-size:.9rem }
+  .shortcut-head { text-align:left }
+  .shortcut-head h2 { font-size:clamp(1.7rem,8.05vw,2.45rem); padding:0 }
+  .shortcut-head>p:last-child { text-wrap:balance }
+  .setup { margin-top:2rem }
+  .setup li { padding-left:0 }
+  .setup li::before { font-size:.95rem; position:static; margin-right:.75rem }
+  .setup h3 { display:inline; font-size:1.2rem; padding-right:0 }
+  .setup p { margin-top:.55rem }
+  .folder { width:100% }
+  .manual { grid-template-columns:minmax(0,1fr); padding-top:1.5rem }
+  .manual+.manual { margin-top:1.5rem }
+  footer { padding:1.65rem 0 1rem }
+}
+@media (max-width:23rem) {
+  :root { --gutter:1.12rem }
+  nav { gap:.85rem }
+  .brand { font-size:1.02rem }
+  .actions { font-size:.92rem; gap:.82rem }
+  .button { padding:.6rem 1rem }
+  .lead { font-size:1rem }
+  .scene-choice .icon { display:none }
+  .platform { padding:1.4rem 1.15rem 1rem }
+  .package { font-size:1rem }
+  .package small { font-size:.82rem }
+  .setup h3 { font-size:1.12rem }
+  .shortcut-head h2 { font-size:8.6vw }
+}
 @media (hover:hover) {
-  nav a:hover,footer a:hover,.intro-link:hover { color:var(--blue) }
-  .btn:hover,.cta:hover { transform:translateY(-2px); box-shadow:0 9px 18px #1045a51f; filter:brightness(.96) }
-  .scene-choice[aria-pressed=false]:hover { background:#67779c22 }
-  .install-link:hover { text-decoration:underline; text-underline-offset:.3em }
+  nav a:not(.small-button):hover,footer a:hover,.package:hover,.scene-choice[aria-pressed=false]:hover { color:var(--blue) }
+  .button:hover,.small-button:hover { background:var(--hover) }
+  .text-link:hover,.folder button:hover { text-decoration:underline; text-underline-offset:.2em }
+  .package:hover .icon { background:var(--action); color:white }
 }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
-  .btn,.cta,.scene-choice { transition:transform .2s,box-shadow .2s,background .2s,color .2s }
-  nav a,.intro-link,footer a { transition:color .2s }
-  .scene:not([hidden]) .story-art .phone { animation:arrive .45s ease-out }
-  @keyframes arrive { from { transform:translateY(2rem) rotate(-4deg); opacity:0 } }
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  .hero:hover .plane path:first-child { animation:trace .85s ease-out }
-  @keyframes trace { from { stroke-dashoffset:48 } }
-}
-@media (prefers-color-scheme:dark) {
-  :root { --ink:#eff5ff; --paper:#101624; --soft:#c4d2e9; --muted:#b2c4df; --tint:#1c2941; --blue:#87c2ff; --sky:linear-gradient(120deg,#0e1932 5%,#142853 60%,#284b86 100%); --horizon:url('assets/horizon-dark.svg') }
-  .top { background:var(--sky) }
-  .sun { background:linear-gradient(148deg,#fff1c8,#ffa478 40%,#e68496 73%,#b66ea1); box-shadow:0 0 72px #fa9f7538 }
-  .plane { color:#91d1ff }
-  .dial { opacity:.62 }
-  #btn-ios-sideload { background:#365381 }
-  #features { color:#f2f7ff; background:linear-gradient(125deg,#19294b,#1d3863) }
-  #features[data-scene=noon] { background:linear-gradient(125deg,#123844,#144d50) }
-  .story dd,.story .note { color:#d1e7ff }
-  .scene-choice[aria-pressed=true] { color:#10213b; background:#fff }
-}
-@media (min-width:49.01rem) {
-  .pitch { margin-top:-3.4rem }
-  .top::after { -webkit-mask-image:radial-gradient(ellipse 42% 50% at 5% 43%, transparent 36%,#0001 68%,#000 100%); mask-image:radial-gradient(ellipse 42% 50% at 5% 43%, transparent 36%,#0001 68%,#000 100%) }
-}
-@media (min-width:49.01rem) and (max-width:64rem) {
-  .pitch { margin-top:-1.6rem }
-  .top::after { -webkit-mask-image:linear-gradient(to right,transparent 30%,#0002 39%,#000 49%); mask-image:linear-gradient(to right,transparent 30%,#0002 39%,#000 49%) }
-}
-@media (max-width:64rem) {
-  :root { --gutter:4.8vw }
-  .hero { padding-block:1rem 2.6rem; grid-template-columns:49% 51% }
-  nav { gap:1.5rem }
-  .lead { font-size:clamp(.95rem,1.6vw,1.02rem) }
-  .actions { gap:1.1rem }
-  .cta { min-height:3.35rem; font-size:1rem; padding:.82rem 1.45rem }
-  .intro-link { font-size:.92rem }
-  .story-art .phone { width:64%; padding:1.36% }
-  .scene { grid-template-columns:46% 49%; gap:5% }
-  .scene-choice { padding:.56rem .82rem }
-  #shortcuts { grid-template-columns:39% 53% }
-  .platforms,.manual { gap:2rem }
-}
-@media (max-width:49rem) {
-  :root { --gutter:6vw; --gap:3.9rem }
-  .frame { max-width:35rem }
-  header { min-height:4.5rem; gap:.25rem!important }
-  .brand { font-size:1.05rem; gap:.23rem }
-  .brand img { width:2.55rem; height:2.55rem }
-  nav { gap:1.12rem }
-  nav a { font-size:.87rem }
-  nav .source,nav [href="#install"] { display:none }
-  .hero { display:block; padding:0 }
-  .pitch { padding-block:2.5rem 0; width:100% }
-  .pitch .label { font-size:.86rem }
-  .pitch .label svg { width:1.92rem }
-  h1 { font-size:clamp(2.7rem,12.5vw,4.3rem); margin-block:.31em .47em }
-  .lead { font-size:clamp(.91rem,3.78vw,1.08rem) }
-  .actions { margin-block:1.27rem .78rem; gap:clamp(.75rem,4.9vw,1.45rem) }
-  .cta,.intro-link { min-height:3.14rem; font-size:clamp(.89rem,3.7vw,1rem) }
-  .cta { padding:.72rem 1.27rem; gap:.46rem }
-  .intro-link { gap:.32rem }
-  .note { font-size:.78rem }
-  .stage { width:min(107%,27rem); margin:1.25rem auto 1.4rem; left:50%; transform:translateX(-50%); margin-left:0 }
-  .plane { right:-1% }
-  .peek { left:1%; width:63% }
-  .top::after { height:15.5rem; background-size:auto 100%; background-position:54% 100% }
-  .hero-phone { font-size:.56rem }
-  #downloads { padding-top:2.25rem }
-  .platforms,.manual,#shortcuts,.scene { grid-template-columns:minmax(0,1fr); gap:2.4rem }
-  .section-head { flex-direction:column }
-  .meta { font-size:.87rem }
-  .platforms,.manual { margin-top:1.9rem }
-  .platform { margin-bottom:.29rem }
-  .platform small { font-size:.8rem }
-  .btn { gap:.4rem; padding:.92rem 1.08rem; min-height:5rem }
-  .sub { font-size:.81rem }
-  .name { font-size:1rem }
-  .switcher { width:100%; flex-wrap:nowrap; justify-content:space-between; margin-top:.5rem; gap:.35rem }
-  .scene-choice { flex:1; border-radius:1rem; flex-direction:column; gap:0; font-size:.85rem; padding:.54rem .1rem; line-height:1.5 }
-  .scene-choice time { font-size:1.15em }
-  .scene { margin-top:1.55rem; gap:1.7rem }
-  .story-art { border-radius:1.35rem; min-height:0; aspect-ratio:1.2; width:100% }
-  .story-art .phone { width:58%; padding:1.22%; margin-top:13%; font-size:.68rem }
-  .story-art time { font-size:19vw }
-  .story h3 { margin-bottom:1.16rem }
-  .story .note { margin-top:1rem }
-  #shortcuts { gap:2rem }
-  .short-head .short-mark { width:3.5rem; height:3.8rem; margin-bottom:1.4rem }
-  .short-head .cta { font-size:.97rem }
-  .folder-tip { font-size:.9rem }
-  #shortcuts .steps li:first-child { margin-left:0; padding:1rem 1rem 1rem 3.35rem }
-  #shortcuts .steps li:first-child::before { top:1rem; left:.8rem }
-  .steps { font-size:.95rem }
-  .steps li { padding-left:2.5rem }
-  footer { padding-block:1.65rem }
-  footer.row { gap:.55rem }
-}
-@media (min-width:44rem) and (max-width:49rem) {
-  .top .frame { max-width:none }
-  .hero { display:grid; padding-block:1rem 3.1rem }
-  .pitch { padding-block:.75rem; width:auto }
-  h1 { font-size:6.55vw }
-  .lead { font-size:.92rem }
-  .stage { margin-block:0; width:103% }
-  .actions { gap:.75rem }
-  .cta,.intro-link { font-size:.86rem }
-  .top::after { height:12rem; -webkit-mask-image:linear-gradient(to right,transparent 37%,#000 57%); mask-image:linear-gradient(to right,transparent 37%,#000 57%) }
-}
-@media (max-width:23.25rem) {
-  nav a[href="#features"] { display:none }
-  .brand { font-size:1rem }
-  nav { gap:.88rem }
-  .cta { padding-inline:1rem }
-}
-@media (max-width:22rem) {
-  :root { --gutter:5vw }
-  .pitch { padding-top:1.95rem }
-  .lead { font-size:.88rem }
-  .actions { gap:.55rem }
-  .intro-link { font-size:.84rem }
-  .intro-link .icon {display:none}
-  .btn { padding-inline:.9rem }
-  .folder-tip { font-size:.84rem }
+  a,button,.package .icon { transition:color .18s,background-color .18s }
+  @keyframes appear { from { opacity:.6; transform:translateY(5px) } }
+  .scene:not([hidden]) { animation:appear .35s ease-out }
 }
 @media (forced-colors:active) {
-  .btn,.cta,.scene-choice { border:1px solid ButtonText }
-  .scene-choice[aria-pressed=true] { outline:3px solid Highlight; outline-offset:-4px }
-  .plane,.dial,.sun,.top::after { display:none }
+  h1 span { color:CanvasText; background:none }
+  .button,.small-button,.scene-choice[aria-pressed=true] { border:2px solid ButtonText }
+  .scene-choice[aria-pressed=true] { text-decoration:underline }
 }
 </style>
 </head>
 <body id="top">
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
   <defs>
-    <linearGradient id="diamond-lower" x1="0" y1="1" x2=".95" y2=".15">
-      <stop stop-color="#125dec"/><stop offset="1" stop-color="#22dbf4"/>
-    </linearGradient>
-    <linearGradient id="diamond-upper" x2=".82" y2="1">
-      <stop stop-color="#ff745d"/><stop offset=".54" stop-color="#fc3a86"/><stop offset="1" stop-color="#7355e7"/>
-    </linearGradient>
-    <symbol id="shortcuts-icon" viewBox="0 0 64 70">
-      <path id="diamond" d="M25 4q7-4.45 14 0l20 13q8 5.5 0 11L39 41q-7 4.45-14 0L5 28q-8-5.5 0-11Z" fill="url(#diamond-upper)"/>
-      <path d="M25 29q7-4.45 14 0l20 13q8 5.5 0 11L39 66q-7 4.45-14 0L5 53q-8-5.5 0-11Z" fill="url(#diamond-lower)" opacity=".93"/>
-      <path d="M16 35l9-6q7-4.45 14 0l9 6-9 6q-7 4.45-14 0Z" fill="#8940d2"/>
-    </symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
-    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 5l14 14M7 19h12V7"/></symbol>
-    <symbol id="github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.6 4.6 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 24 12.3C24 5.67 18.63.3 12 .3Z"/>
-    </symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sunrise" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 8V3m-7 9-2-2m16 2 2-2"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
   </defs>
 </svg>
-<div class="top">
-  <header class="frame row">
-    <a class="brand" href="#top"><img src="logo.png" width="48" height="48" alt="">泥石 <span>Nishi</span></a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="logo.png" alt="" width="44" height="44">泥石 <span>Nishi</span></a>
     <nav aria-label="页面导航">
-      <a href="#downloads">下载应用</a>
-      <a href="#features">功能一览</a>
+      <a class="wide" href="#features">功能一览</a>
       <a href="#shortcuts">快捷指令</a>
-      <a href="#install">安装指南</a>
-      <a class="source" href="https://github.com/gulijushi-svg/nishi"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      <a class="wide" href="#install">安装指南</a>
+      <a class="wide" href="https://github.com/gulijushi-svg/nishi">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="small-button" href="#downloads">下载</a>
     </nav>
-  </header>
-  <section class="hero frame" aria-labelledby="intro">
-    <div class="pitch">
-      <p class="label">
-        <svg aria-hidden="true" viewBox="0 0 42 30">
-          <path d="M9 21a12 12 0 0 1 24 0Z" fill="#ffa120"/>
-          <path stroke="#e6860b" fill="none" stroke-width="2.3" stroke-linecap="round" d="M21 2v3M7 7l2.1 2.2M35 7l-2.1 2.2M2 15l3 1M40 15l-3 1"/>
-          <path stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" d="M3 22h36M11 27h20"/>
-        </svg>
-        郑州师范学院校园助手
-      </p>
-      <h1 id="intro">校园大小事，<br><span>泥石搞定。<svg viewBox="0 0 210 25" aria-hidden="true"><path d="M3 18Q96-6 205 9c5 .7 5 6-1 6Q105 7 7 24Q-2 25 3 18" fill="currentColor"/></svg></span></h1>
-      <p class="lead">上课前查教室，课间接水。<br>回宿舍前，先看看哪台洗衣机空着。</p>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="intro">
+    <div class="wrap pitch">
+      <p class="eyebrow">郑州师范学院校园助手</p>
+      <h1 id="intro">不止一张<span>课表。</span></h1>
+      <p class="lead">下节课在哪儿？哪台洗衣机空着？<span>打开泥石就知道。</span></p>
       <div class="actions">
-        <a class="cta" href="#downloads"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载泥石</a>
-        <a class="intro-link" href="#shortcuts"><svg class="short-mark" aria-hidden="true"><use href="#shortcuts-icon"/></svg>iPhone 快捷指令<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="button" href="#downloads">下载泥石 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="text-link" href="#shortcuts">iPhone 快捷指令 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
       </div>
-      <p class="note">支持 Android 和 iOS · 学生开发，非学校官方应用</p>
     </div>
-    <div class="stage" role="img" aria-label="泥石 Android 演示：彩色周课表与最近使用的洗衣机空闲状态">
-      <div class="sun"></div>
-      <svg class="dial" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="currentColor">
-        <circle cx="300" cy="300" r="248" stroke-width="1.4" opacity=".8"/>
-        <circle cx="300" cy="300" r="263" stroke-width="10" stroke-dasharray="1.5 26.04" opacity=".85"/>
-        <path d="M300 23v19M300 558v19M23 300h19M558 300h19M61 162l16 9m446 258 16 9M61 438l16-9m446-258 16-9" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <svg class="plane" viewBox="0 0 300 220" aria-hidden="true">
-        <path d="M20 132C224 238 278 98 193 103c-53 4-54 106 56-13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-dasharray="3 9" stroke-linecap="round"/>
-        <path d="M175 44 293 6l-37 86-26-22-18 15-3-27Z" fill="#fff"/>
-        <path d="M209 58 293 6l-71 57-10 22Z" fill="#72adff"/>
-        <path d="m212 85 10-22 10 8Z" fill="#154dba"/>
-        <path d="M222 63 293 6l-37 86Z" fill="#2167e7"/>
-        <path d="M238 22 293 6l-21 51 15-45Z" fill="white" opacity=".45"/>
-      </svg>
-      <div class="phone hero-phone"><img src="assets/schedule.webp" width="720" height="1600" alt="" fetchpriority="high"></div>
-      <div class="peek"><img src="assets/wash.webp" width="720" height="1600" alt=""></div>
+    <div class="showcase" role="img" aria-label="泥石 Android 离线演示：左为首页，中间为彩色周课表，右为洗衣机状态">
+      <div class="device left"><img src="assets/home.webp" width="720" height="1600" alt=""></div>
+      <div class="device right"><img src="assets/wash.webp" width="720" height="1600" alt=""></div>
+      <div class="device center"><img src="assets/schedule.webp" alt="" width="720" height="1600" fetchpriority="high"></div>
     </div>
   </section>
-</div>
 
-<main>
-<section id="downloads" class="frame" aria-labelledby="download-title">
-  <div class="row section-head">
-    <h2 id="download-title">下载泥石</h2>
-    <p class="meta" id="meta">当前版本 v1.3.2 · Android 与 iOS</p>
-  </div>
-  <div class="platforms">
-  <div role="region" class="download" aria-labelledby="android">
-    <h3 class="platform" id="android">
-      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-        <path d="M1 21A13 13 0 0 1 27 21H1ZM7 16a1.4 1.4 0 1 0 2.8 0A1.4 1.4 0 1 0 7 16ZM18.2 16a1.4 1.4 0 1 0 2.8 0A1.4 1.4 0 1 0 18.2 16Z" fill-rule="evenodd"/>
-        <path d="M8 10 5 5m15 5 3-5" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
-      </svg>
-      Android <small>APK 安装包</small>
-    </h3>
-    <a class="btn btn-proxy" id="btn-proxy" href="https://gh-proxy.com/https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-1.3.2-release.apk">
-      <span>
-        <span class="name">加速下载</span><span class="badge">国内推荐</span>
-        <span class="sub" id="sub-proxy">经加速节点下载，速度快</span>
-      </span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-    </a>
-    <a class="btn btn-github" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-1.3.2-release.apk">
-      <span>
-        <span class="name">从 GitHub 直连下载</span>
-        <span class="sub" id="sub-github">海外节点 / 备用线路</span>
-      </span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-    </a>
-    <a href="#install-android" aria-label="Android 安装指南" class="install-link">安装指南 <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-  </div>
-
-  <div role="region" class="download" aria-labelledby="ios">
-    <h3 class="platform" id="ios">
-      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
-        <path d="M14 7c-.3-3 2.7-5.7 5.6-6-.2 3.2-2.8 6-5.6 6Zm9.5 3.3c-5 3-3.3 9 .8 10.1-1.4 3.4-3.5 6.5-5.8 6.5-1.9 0-2.4-1.1-4.5-1.1s-2.7 1.2-4.5 1.1C7 26.8 3 20.9 3 15.6c0-4.8 3.1-8 6.9-8 1.9 0 3.3 1.1 4.3 1.1 1.1 0 3-1.3 5-1.2a6.4 6.4 0 0 1 4.3 2.8Z"/>
-      </svg>
-      iOS <small>iOS 17+ · 两个版本均需签名</small>
-    </h3>
-    <a class="btn btn-proxy" id="btn-ios-sideload" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-ios-1.3.2-sideload.ipa">
-      <span>
-        <span class="name">自签安装包 · 不含小组件</span><span class="badge">推荐</span>
-        <span class="sub" id="sub-ios-sideload">v1.3.2 · 可用免费 Apple ID 自签</span>
-      </span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-    </a>
-    <a class="btn btn-alt" id="btn-ios-unsigned" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-ios-1.3.2-unsigned.ipa">
-      <span>
-        <span class="name">完整版 · 含小组件</span>
-        <span class="sub" id="sub-ios-unsigned">v1.3.2 · 需配置相应签名权限</span>
-      </span>
-      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
-    </a>
-    <a href="#install-ios" aria-label="iOS 安装指南" class="install-link">安装指南 <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-  </div>
-
-  </div>
-</section>
-
-<section id="features" aria-labelledby="features-title">
-  <div class="frame">
-    <div class="row">
+  <section id="features" class="wrap chapter" aria-labelledby="features-title">
+    <div class="section-heading">
       <h2 id="features-title">在郑师的一天</h2>
       <div class="switcher" role="group" aria-label="切换校园场景" hidden>
-        <button type="button" class="scene-choice" aria-pressed="true" aria-controls="morning"><time>08:10</time>上课前</button>
-        <button type="button" class="scene-choice" aria-pressed="false" aria-controls="noon"><time>12:20</time>课间</button>
-        <button type="button" class="scene-choice" aria-pressed="false" aria-controls="night"><time>20:00</time>回宿舍</button>
+        <button type="button" class="scene-choice" aria-pressed="true" aria-controls="morning"><svg class="icon" aria-hidden="true"><use href="#sunrise"/></svg>上课前</button>
+        <button type="button" class="scene-choice" aria-pressed="false" aria-controls="noon"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>课间</button>
+        <button type="button" class="scene-choice" aria-pressed="false" aria-controls="night"><svg class="icon" aria-hidden="true"><use href="#moon"/></svg>回宿舍</button>
       </div>
     </div>
     <article class="scene" id="morning">
       <div class="story-art">
-        <time aria-hidden="true">08:10</time>
-        <div class="phone"><img src="assets/home.webp" alt="首页与下一节课的时间、教室" width="720" height="1600" loading="lazy"></div>
+        <time>08:10</time>
+        <div class="device"><img src="assets/home.webp" alt="泥石首页列出下一节课的时间和教室" width="720" height="1600" loading="lazy"></div>
       </div>
-      <div class="story">
-        <h3>教室在哪儿？</h3>
+      <div class="copy">
+        <h3>下一节，去哪儿上？</h3>
+        <p>出门前看一眼首页，确认时间和教室。点开课程，还能顺手记下作业和考点。</p>
         <dl>
-          <dt>今日课程</dt><dd>首页看下一节课的时间和教室，点开课程就能记笔记。</dd>
-          <dt>课表同步</dt><dd>从教务系统或学习通导入课表，隐藏的课程可以单独恢复。</dd>
-          <dt>成绩与考试</dt><dd>考前查时间和考场，考后按学期看成绩、学分和绩点。</dd>
+          <dt>课表同步</dt><dd>从教务系统或学习通导入。临时调课可以手动修改，隐藏的课程也能单独恢复。</dd>
+          <dt>成绩与考试</dt><dd>考前查时间、考场，考后按学期看成绩、学分和绩点。</dd>
         </dl>
-        <p class="note">Android 界面 · 离线演示数据</p>
       </div>
     </article>
     <article class="scene" id="noon">
       <div class="story-art">
-        <time aria-hidden="true">12:20</time>
-        <div class="phone"><img src="assets/water.webp" alt="喝水设备选择页" width="720" height="1600" loading="lazy"></div>
+        <time>12:20</time>
+        <div class="device"><img src="assets/water.webp" alt="喝水页面的饮水机选择与启动按钮" width="720" height="1600" loading="lazy"></div>
       </div>
-      <div class="story">
+      <div class="copy">
         <h3>接杯水，看看待办。</h3>
+        <p>选好常用饮水机，确认空闲后就能启动。不用看广告，到机器上选好水温，接水就行。</p>
         <dl>
-          <dt>校园喝水</dt><dd>泥石确认设备空闲后才会启动，水温在饮水机上选。</dd>
-          <dt>学习通待办</dt><dd>查看作业和考试的截止时间，调课、停课通知单独列出。</dd>
-          <dt>PU 口袋</dt><dd>查活动日历、报名、签到，还能申请第二课堂学分认定。</dd>
+          <dt>学习通待办</dt><dd>作业、考试按截止时间排列。调课和停课通知单独列出，方便核对。</dd>
+          <dt>第二课堂</dt><dd>在 PU 口袋里看活动日历、报名和签到，也能申请学分认定。</dd>
         </dl>
-        <p class="note">Android 界面 · 离线演示数据</p>
       </div>
     </article>
     <article class="scene" id="night">
       <div class="story-art">
-        <time aria-hidden="true">20:00</time>
-        <div class="phone"><img src="assets/wash.webp" alt="洗衣机空闲和使用中状态" width="720" height="1600" loading="lazy"></div>
+        <time>20:00</time>
+        <div class="device"><img src="assets/wash.webp" alt="洗衣页面显示两台最近使用的洗衣机，一台空闲，一台使用中" width="720" height="1600" loading="lazy"></div>
       </div>
-      <div class="story">
-        <h3>先查空闲，再下楼。</h3>
+      <div class="copy">
+        <h3>先看空闲，再下楼。</h3>
+        <p>不用抱着衣服去碰运气。先看看常用洗衣机的状态，到了洗衣房再扫码选套餐。</p>
         <dl>
-          <dt>自助洗衣</dt><dd>扫码或输入编号选洗衣机，下单前核对套餐和洗护用品。</dd>
-          <dt>宿舍电费</dt><dd>查宿舍还剩几度电，也能看已用电量和供电状态。</dd>
+          <dt>自助洗衣</dt><dd>也能输入设备编号。付款前核对套餐和洗护用品，支付结果不确定时先查历史订单。</dd>
+          <dt>宿舍电费</dt><dd>查房间还剩几度电、已经用了多少电，电量不足时还能收到提醒。</dd>
         </dl>
-        <p class="note">Android 界面 · 离线演示数据</p>
       </div>
     </article>
-  </div>
-</section>
+    <p class="caption">画面为 Android 离线演示，使用虚构数据。实际功能以设备和校园服务为准。</p>
+  </section>
 
-<section id="shortcuts" class="frame" aria-labelledby="shortcuts-title">
-  <div class="short-head">
-    <svg class="short-mark" aria-hidden="true"><use href="#shortcuts-icon"/></svg>
-    <div class="label">iPhone 快捷指令</div>
-    <h2 id="shortcuts-title">校园喝水与洗衣</h2>
-    <p>包含校园喝水、校园洗衣、洗衣进度和校园生活设置。</p>
-    <div class="folder-tip">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7V5a1.5 1.5 0 0 1 1.5-1.5H9l2.8 3H20A2 2 0 0 1 22 8.5V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z"/><path d="M2 9h20M12 12v5m-2.5-2.5h5"/></svg>
-      <span>先在「我的 iPhone」新建文件夹 <code>shortcuts</code></span>
+  <section id="downloads" class="download-section" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="download-title">下载泥石</h2>
+        <p id="meta">当前版本 v1.3.2</p>
+      </div>
+      <div class="platforms">
+        <section class="platform" aria-labelledby="android">
+          <h3 id="android"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <path d="M1 21A13 13 0 0 1 27 21H1ZM7 16a1.4 1.4 0 1 0 2.8 0A1.4 1.4 0 1 0 7 16ZM18.2 16a1.4 1.4 0 1 0 2.8 0A1.4 1.4 0 1 0 18.2 16Z" fill-rule="evenodd"/>
+        <path d="M8 10 5 5m15 5 3-5" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+      </svg>Android</h3>
+          <p>Android 8.0 及以上 · 64 位 ARM 设备</p>
+          <a class="package" id="btn-proxy" href="https://gh-proxy.com/https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-1.3.2-release.apk">
+            <span>加速下载 APK<small id="sub-proxy">v1.3.2 · 经第三方加速节点下载</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="package" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-1.3.2-release.apk">
+            <span>GitHub 直接下载<small id="sub-github">v1.3.2 · APK 安装包</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="text-link" href="#install-android">Android 安装指南 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+        </section>
+        <section class="platform" aria-labelledby="ios">
+          <h3 id="ios"><svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <path d="M14 7c-.3-3 2.7-5.7 5.6-6-.2 3.2-2.8 6-5.6 6Zm9.5 3.3c-5 3-3.3 9 .8 10.1-1.4 3.4-3.5 6.5-5.8 6.5-1.9 0-2.4-1.1-4.5-1.1s-2.7 1.2-4.5 1.1C7 26.8 3 20.9 3 15.6c0-4.8 3.1-8 6.9-8 1.9 0 3.3 1.1 4.3 1.1 1.1 0 3-1.3 5-1.2a6.4 6.4 0 0 1 4.3 2.8Z"/>
+      </svg>iOS</h3>
+          <p>iOS 17 及以上 · 两个 IPA 均需签名</p>
+          <a class="package" id="btn-ios-sideload" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-ios-1.3.2-sideload.ipa">
+            <span>自签版 · 不含小组件<small id="sub-ios-sideload">v1.3.2 · 免费 Apple ID 可用</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="package" id="btn-ios-unsigned" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-ios-1.3.2-unsigned.ipa">
+            <span>完整版 · 含小组件<small id="sub-ios-unsigned">v1.3.2 · 需相应签名权限</small></span><svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+          </a>
+          <a class="text-link" href="#install-ios">iOS 安装指南 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+        </section>
+      </div>
     </div>
-    <a class="cta" href="downloads/nishi-campus-shortcuts.zip" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载四条已签名快捷指令</a>
-    <div class="note">ZIP 压缩包 · 解压后逐条添加</div>
-  </div>
-  <div>
-      <h3>首次使用</h3>
-      <ol class="steps">
-        <li><b>先建文件夹：</b>打开「文件」App →「浏览」→「我的 iPhone」，在这里新建文件夹，命名为 <b><code>shortcuts</code></b>（全小写）。不要建在「iCloud Drive」里。</li>
-        <li><b>导入四条指令：</b>下载上面的 ZIP，在「文件」里解压，再逐个打开 <code>.shortcut</code> 文件并添加到「快捷指令」App。</li>
-        <li><b>运行设置：</b>打开「校园生活设置」，按提示登录并设置设备。首次试喝水，建议先用「只查状态」。</li>
-        <li><b>开始使用：</b>「校园喝水」查状态或确认启动；「校园洗衣」选设备和套餐；「洗衣进度」查看近期订单，不会下单。</li>
-      </ol>
-  </div>
-</section>
+  </section>
 
-<section id="install" aria-labelledby="install-title">
-  <div class="frame">
+  <section id="shortcuts" class="wrap chapter" aria-labelledby="shortcuts-title">
+    <div class="shortcut-head">
+      <p class="eyebrow">iPhone 快捷指令</p>
+      <h2 id="shortcuts-title">接水洗衣，抬手就行。</h2>
+      <p>一次下载四条已签名指令：<wbr>校园喝水、<wbr>校园洗衣、<wbr>洗衣进度和校园生活设置。</p>
+    </div>
+    <ol class="setup">
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 80 64">
+          <defs>
+            <linearGradient id="back" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#389af6"/><stop offset="1" stop-color="#0254d5"/></linearGradient>
+            <linearGradient id="front" x1="0" x2="0.15" y1="0" y2="1"><stop stop-color="#90e3ff"/><stop offset="1" stop-color="#2199f4"/></linearGradient>
+          </defs>
+          <path fill="url(#back)" d="M2 10Q2 3 9 3H29Q32 3 35 6L40 11H71Q78 11 78 18V54Q78 61 71 61H9Q2 61 2 54Z"/>
+          <rect x="7" y="16" width="66" height="31" rx="4" fill="#ecf9ff"/>
+          <rect x="2" y="20" width="76" height="41" rx="7" fill="url(#front)"/>
+        </svg>
+        <h3>先建文件夹</h3>
+        <p>打开「文件」App，进入「浏览」→<strong>「我的 iPhone」</strong>。新建文件夹，命名为：</p>
+        <div class="folder"><code>shortcuts</code><button id="copy" type="button" hidden aria-label="复制文件夹名 shortcuts">复制</button></div>
+        <p class="warning" role="status" id="copy-status">全小写，不要建在 iCloud Drive 里。</p>
+      </li>
+      <li>
+        <h3>下载并添加</h3>
+        <p>在「文件」里轻点 ZIP 压缩包解压，逐个打开 <code>.shortcut</code> 文件，添加到「快捷指令」App。</p>
+        <a class="button" href="downloads/nishi-campus-shortcuts.zip" download>下载四条指令 <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+      </li>
+      <li>
+        <h3>先运行「校园生活设置」</h3>
+        <p>按提示登录并设置设备。初次接水时，建议先用「只查状态」。</p>
+        <p>洗衣时选设备和套餐。要看近期订单，运行「洗衣进度」即可，不会下单。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="install" class="wrap chapter" aria-labelledby="install-title">
     <h2 id="install-title">安装指南</h2>
-    <div class="manual">
-  <div id="install-android" class="install">
-    <h3>Android 安装</h3>
-    <ol class="steps">
-      <li>在下载区获取 <b>APK 安装包</b></li>
-      <li>打开下载的文件，系统提示时允许<b>「安装未知应用」</b></li>
-      <li>点<b>安装</b>，完成后打开泥石，按引导登录教务即可</li>
-    </ol>
-  </div>
-
-  <div id="install-ios" class="install">
-    <h3>iOS 安装</h3>
-    <ol class="steps">
-      <li>系统需 <b>iOS 17.0</b> 及以上</li>
-      <li>免费 Apple ID 请下载<b>自签安装包</b>，用 Sideloadly、AltStore、SideStore 或牛蛙助手安装</li>
-      <li>巨魔（TrollStore）或已配置 App Group 的证书请下载<b>完整版</b>，可使用桌面小组件</li>
-    </ol>
-  </div>
+    <div class="manual" id="install-android">
+      <h3>Android 安装</h3>
+      <ol>
+        <li>下载并打开泥石 APK，确认文件来源可信。系统提示时，只为当前下载来源允许「安装未知应用」。</li>
+        <li>轻点「安装」。完成后可以关闭这项权限，再打开泥石，按引导登录教务。</li>
+      </ol>
     </div>
-  </div>
-</section>
+    <div class="manual" id="install-ios">
+      <h3>iOS 安装</h3>
+      <ol>
+        <li>确认设备运行 iOS 17 或更高版本。IPA 无法像 App Store 应用那样直接安装。</li>
+        <li>免费 Apple ID 请选择自签版，可用 Sideloadly、AltStore 或 SideStore 签名安装。需要桌面小组件时，请使用完整版，并配置支持 App Groups 的签名权限。</li>
+      </ol>
+    </div>
+  </section>
 </main>
-<footer class="frame row">
-  <p>泥石 Nishi 由郑州师范学院学生开发，与学校官方无关。</p>
-  <div class="row">
-    <a href="https://github.com/gulijushi-svg/nishi">GitHub</a>
-    <a href="https://gitee.com/gulijushi/nishi">Gitee</a>
-    <a href="#top">回到顶部 ↑</a>
+<footer>
+  <div class="wrap">
+    <p>泥石 Nishi 由郑州师范学院学生开发，非学校官方应用。</p>
+    <div>
+      <a href="https://github.com/gulijushi-svg/nishi">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="https://gitee.com/gulijushi/nishi">Gitee <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="#top">回到顶部 <svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
+    </div>
   </div>
 </footer>
-
 <script>
-// Keep every scene readable if scripts are disabled. Change only on user input.
+// The controls are enhancements: all scenes, downloads and steps work without JS.
 (function () {
-  var section = document.getElementById('features');
-  var switcher = section.querySelector('.switcher');
-  var choices = switcher.querySelectorAll('button');
-  function showScene(selected) {
-    section.dataset.scene = selected.getAttribute('aria-controls');
-    choices.forEach(function (choice) {
-      choice.setAttribute('aria-pressed', String(selected === choice));
-      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== selected;
+  const controls = document.querySelector('.switcher');
+  const choices = [...controls.querySelectorAll('button')];
+  function select(item) {
+    choices.forEach(choice => {
+      choice.setAttribute('aria-pressed', String(item === choice));
+      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== item;
     });
   }
-  choices.forEach(function (choice) {
-    choice.addEventListener('click', function () { showScene(choice); });
-  });
-  showScene(choices[0]);
-  switcher.hidden = false;
+  function followHash() {
+    const target = choices.find(choice => '#' + choice.getAttribute('aria-controls') === location.hash);
+    if (target) select(target);
+  }
+  choices.forEach(choice => choice.addEventListener('click', () => select(choice)));
+  select(choices[0]);
+  followHash();
+  window.addEventListener('hashchange', followHash);
+  controls.hidden = false;
+
+  const copy = document.getElementById('copy');
+  const status = document.getElementById('copy-status');
+  const warning = status.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    let reset;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      const name = document.querySelector('.folder code').textContent;
+      try {
+        await navigator.clipboard.writeText(name);
+        status.textContent = '已复制 ' + name + '。' + warning;
+      } catch {
+        status.textContent = '请长按文件夹名称手动复制。' + warning;
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { status.textContent = warning; }, 4500);
+    });
+  }
 })();
-</script>
-<script>
-// 页面打开后自动向 GitHub 公开接口读取最新发行版，
-// 把两个按钮换成最新版安装包链接并刷新版本信息；读取失败时保留上面的默认链接。
-// 「加速下载」= gh-proxy.com 前缀 + GitHub 最新版直达链接。
-var PROXY_PREFIX = 'https://gh-proxy.com/';
-function fmtSize(bytes){
-  if(!bytes) return '';
-  return (bytes/1048576).toFixed(1).replace(/\.0$/,'') + ' MB';
-}
-function fmtDate(iso){
-  if(!iso) return '';
-  var d = new Date(iso);
-  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
-}
-(function(){
-  fetch('https://api.github.com/repos/gulijushi-svg/nishi/releases/latest')
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(rel){
-      var apk = (rel.assets||[]).filter(function(a){ return /^nishi-[0-9]+\.[0-9]+\.[0-9]+-release\.apk$/i.test(a.name); })[0];
-      if(apk){
-        document.getElementById('btn-github').href = apk.browser_download_url;
-        document.getElementById('btn-proxy').href = PROXY_PREFIX + apk.browser_download_url;
-        document.getElementById('sub-github').textContent =
-          rel.tag_name + ' · ' + fmtSize(apk.size) + ' · ' + fmtDate(rel.published_at) + ' 更新';
-        document.getElementById('sub-proxy').textContent =
-          rel.tag_name + ' · ' + fmtSize(apk.size) + ' · 经加速节点下载，速度快';
-      }
-      var ipas = (rel.assets||[]).filter(function(a){ return /\.ipa$/i.test(a.name); });
-      var sideload = ipas.filter(function(a){ return /sideload/i.test(a.name); })[0];
-      var unsigned = ipas.filter(function(a){ return /unsigned/i.test(a.name); })[0];
-      var hosted = {
-        'nishi-ios-1.2.1-sideload.ipa': true,
-        'nishi-ios-1.2.1-unsigned.ipa': true
-      };
-      function ipaHref(asset){
-        if(hosted[asset.name]) return 'downloads/' + asset.name;
-        return PROXY_PREFIX + asset.browser_download_url;
-      }
-      if(sideload){
-        document.getElementById('btn-ios-sideload').href = ipaHref(sideload);
-        document.getElementById('sub-ios-sideload').textContent =
-          rel.tag_name + ' · ' + fmtSize(sideload.size) + ' · 免费 Apple ID 自签';
-      }
-      if(unsigned){
-        document.getElementById('btn-ios-unsigned').href = ipaHref(unsigned);
-        document.getElementById('sub-ios-unsigned').textContent =
-          rel.tag_name + ' · ' + fmtSize(unsigned.size) + ' · 含小组件，适合巨魔或企业证书';
-      }
-      var meta = document.getElementById('meta');
-      var iosSize = sideload ? fmtSize(sideload.size) : (unsigned ? fmtSize(unsigned.size) : '');
-      meta.textContent = '当前版本 ' + rel.tag_name
-        + (apk ? ' · Android ' + fmtSize(apk.size) : '')
-        + (iosSize ? ' · iOS ' + iosSize : '');
-    })
-    .catch(function(){});
+
+// Only replace links for a complete, version-matched release. Partial uploads,
+// inaccessible APIs or malformed metadata leave the known-good links intact.
+(async function () {
+  const repo = 'gulijushi-svg/nishi';
+  const proxy = 'https://gh-proxy.com/';
+  const byId = id => document.getElementById(id);
+  function apply(id, url, file, tag, hint) {
+    const size = (file.size / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB';
+    byId('btn-' + id).href = url;
+    byId('sub-' + id).textContent = [tag, size, hint].join(' · ');
+  }
+  try {
+    const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest');
+    if (!response.ok) return;
+    const {tag_name: tag, assets, draft, prerelease} = await response.json();
+    if (draft || prerelease || !Array.isArray(assets) || !/^v\d+\.\d+\.\d+$/.test(tag)) return;
+    const version = tag.slice(1);
+    function file(name) {
+      const url = 'https://github.com/' + repo + '/releases/download/' + tag + '/' + name;
+      return assets.find(a => a && a.name === name && a.browser_download_url === url && Number.isFinite(a.size) && a.size > 0);
+    }
+    const apk = file('nishi-' + version + '-release.apk');
+    const lite = file('nishi-ios-' + version + '-sideload.ipa');
+    const full = file('nishi-ios-' + version + '-unsigned.ipa');
+    if (!apk || !lite || !full) return;
+    apply('github', apk.browser_download_url, apk, tag, 'APK 安装包');
+    apply('proxy', proxy + apk.browser_download_url, apk, tag, '第三方加速节点');
+    apply('ios-sideload', proxy + lite.browser_download_url, lite, tag, '免费 Apple ID 可用');
+    apply('ios-unsigned', proxy + full.browser_download_url, full, tag, '需相应签名权限');
+    byId('meta').textContent = '当前版本 ' + tag;
+  } catch { /* The static links above remain usable, including without JavaScript. */ }
 })();
 </script>
 </body>
