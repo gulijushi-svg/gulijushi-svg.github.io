@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="360" viewBox="0 0 1440 360" fill="none" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="ridge" x1="0" x2="1" y1=".3" y2=".35">
+    <stop stop-color="#8bc9f2" stop-opacity=".22"/>
+    <stop offset=".32" stop-color="#54b3ee" stop-opacity=".14"/>
+    <stop offset=".71" stop-color="#358ee0" stop-opacity=".34"/>
+    <stop offset="1" stop-color="#369ee7" stop-opacity=".43"/>
+  </linearGradient>
+  <linearGradient id="shore" x1="0" x2="1" y1="0" y2=".2">
+    <stop stop-color="#67b9e8" stop-opacity=".6"/><stop offset=".38" stop-color="#85c8ef" stop-opacity=".4"/>
+    <stop offset=".77" stop-color="#3d9de0" stop-opacity=".8"/><stop offset="1" stop-color="#1879c7"/>
+  </linearGradient>
+  <linearGradient id="surface" x1="0" y1="0" x2=".2" y2="1">
+    <stop stop-color="#d4f4ff"/><stop offset=".4" stop-color="#87d1f3"/><stop offset="1" stop-color="#91e4f9"/>
+  </linearGradient>
+  <radialGradient id="sun" cx=".43" cy="0" r=".49" gradientTransform="matrix(1 0 0 1.8 0 0)">
+    <stop stop-color="#fffdfa" stop-opacity=".96"/><stop offset=".5" stop-color="#fff" stop-opacity=".33"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="tide" x1="0" y1=".35" x2="1" y2="0">
+    <stop stop-color="#1785da" stop-opacity=".48"/><stop offset=".4" stop-color="#69cdff" stop-opacity=".3"/>
+    <stop offset=".65" stop-color="#3cbbff"/><stop offset="1" stop-color="#0774d2"/>
+  </linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".45"/><stop offset=".97" stop-color="#fff"/><stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <pattern id="panes" width="8" height="10" patternUnits="userSpaceOnUse">
+    <path d="M0 0h5v7H0z" fill="#488fc4"/>
+  </pattern>
+  <g id="poplar">
+    <path fill="currentColor" d="M0 0v-6c-11 1-5-26-1-30s7 19 7 22c0 6-2 8-5 8v6z"/>
+  </g>
+  <g id="grove">
+    <path fill="currentColor" d="M0 0c0-7 6-11 13-10 3-12 13-16 19-9 8-13 20-14 26 0 6-1 12 2 12 8 6-3 13 1 16 11z"/>
+    <use xlink:href="#poplar" transform="translate(60 0) scale(.9 1.25)"/><use xlink:href="#poplar" x="73"/>
+    <use xlink:href="#poplar" transform="translate(12 0) scale(.7)"/>
+  </g>
+  <g id="hall">
+    <path fill="#edfbff" d="M0 0v-29h67v-13h25V0z"/><path fill="#72b5dc" d="M0 0v-29h4V0zm66 0v-43h4V0z"/>
+    <path fill="url(#panes)" d="M8-25h55v25H8zM72-37h15V0H72z"/>
+    <path fill="#599cc8" d="M-2-30h68v2H-2zM63-43h31v3H63z"/>
+  </g>
+  <path id="star" fill="#fff" d="M0-8Q.8-.8 6 0 .8.8 0 8-.8.8-6 0-.8-.8 0-8Z"/>
+</defs>
+<!-- Distant ridgelines and the campus beside the lake. -->
+<path fill="url(#ridge)" d="M0 154q38-14 87-3c77 17 135 1 193 3 62 3 64 17 112 12 54-5 109-47 167-39 44 6 92 16 160-7 77-27 101-38 168-20 100 27 153 57 224 13 113-70 138-51 179-55 56-6 103-47 150-32v187H0Z"/>
+<path fill="url(#ridge)" d="M0 146c65 7 182 47 263 30 91-19 130-34 215-14 60 14 131 8 186-10 46-15 132-6 202-32 70-26 108-42 162-33 124 20 158 68 262 26 64-26 99-55 150-42v139H0Z"/>
+<path fill="url(#shore)" d="M0 168c102-2 244 38 423 9 143-23 209 14 336-6 64-10 126-36 200-31 174 12 207 19 307 5s109-35 174-40v107H0Z"/>
+<g transform="translate(615 203)" opacity=".85">
+  <use xlink:href="#hall" x="-112"/><use xlink:href="#hall" x="-112" transform="scale(-1 1)"/>
+  <path d="M-22 0v-53H22V0z" fill="#eafaff"/>
+  <path fill="#5a9dcc" d="M-22 0v-53h5V0zm39 0v-53h5V0zm-31 0v-25h28V0Z"/>
+  <path stroke="#d6f1ff" stroke-width="3" d="M-9 0v-25m6 0V0m6 0v-25m6 0V0"/>
+  <circle cy="-39" r="8" fill="#619fc4"/><circle cy="-39" r="6.4" fill="#edfcff"/><path d="M-3-37l3-2 4-2" stroke="#327ca7" stroke-width="1.5"/>
+  <path fill="#5693c0" d="M-26-53 0-62l26 9v2h-52zm-1 27h54v2h-54z"/>
+</g>
+<g color="#579fd0" opacity=".88">
+  <use xlink:href="#grove" transform="translate(337 202) scale(1.22 .69)"/><use xlink:href="#grove" transform="translate(517 202) scale(-1.27 .94)"/>
+  <use xlink:href="#grove" transform="translate(531 202) scale(.8 .42)"/><use xlink:href="#grove" transform="translate(731 202) scale(-.85 .55)"/>
+  <use xlink:href="#grove" transform="translate(710 202) scale(1.17 .91)"/><use xlink:href="#grove" transform="translate(891 202) scale(-1.17 1.08)"/>
+  <use xlink:href="#poplar" transform="translate(515 202) scale(1 1.17)"/><use xlink:href="#poplar" x="526" y="202"/>
+</g>
+<path fill="url(#shore)" d="M0 186c190 1 201 15 312 10 64-3 114-11 186-3s140 9 213 3c118-10 339-8 462-19 112-10 192-11 267-37v68H0Z"/>
+<path fill="#d4f4ff" d="M0 203h1440v157H0z"/>
+<path fill="url(#surface)" d="M0 203h1440v157H0z"/><path fill="url(#sun)" d="M0 203h1440v157H0z"/>
+<path fill="#569ace" opacity=".19" d="M443 204h330l-85 3h-24l-6 3-26 1 21 1-12 4h-21l17 2-5 3h-37l-9-4 22-2-24-2h14l-46-3 16-1zM588 225l36-2 23 2z"/>
+<g fill="none" stroke="#fff" stroke-linecap="round">
+  <path opacity=".88" d="M186 210h125m76 9h56m44-10h116m28 0h59m17 0h82m-355 23h127m26 0h92m-215-9h36m17-5h68m44 0h91m27 0h49m-243 26h50m64-7h35m-14-8h111m28 0h47m267-17h108"/>
+  <path opacity=".92" stroke-width="2.6" d="M325 226h23m-5-13h66m95 0h37m27 0h85m28-1h23m-150 14h57m39 0h33m-146 12h10m8 0h27m82 9h60m-107-7h22m110 0h10"/>
+</g>
+<!-- The two long ribbons echo the app mark. -->
+<path fill="url(#tide)" opacity=".64" d="M0 199c178-9 281 68 490 63 124-3 183-14 286-6 238 19 376-45 664-81v185H0Z"/>
+<path fill="url(#tide)" opacity=".82" d="M0 209C285 193 381 376 960 249c210-46 357-91 480-74v185H0Z"/>
+<path fill="#fff" opacity=".67" d="M0 197c262-16 368 193 976 52-553 141-746-46-976-43z"/>
+<path fill="#fff" opacity=".81" d="M616 294C949 291 1233 133 1440 167v5c-211-27-508 125-824 122z"/>
+<g stroke="#effcff" opacity=".62"><path d="M0 225c221-17 326 124 762 54s529-103 678-91"/><path d="M0 240c257-26 417 153 1014 21 198-44 271-63 426-64"/></g>
+<use xlink:href="#star" x="447" y="218"/><use xlink:href="#star" x="695" y="237"/><use xlink:href="#star" transform="translate(574 248) scale(.55)"/>
+<path fill="url(#fade)" d="M0 229h1440v131H0z"/>
+</svg>
