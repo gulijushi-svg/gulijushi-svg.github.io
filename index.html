@@ -7,135 +7,305 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="description" content="泥石 — 郑州师范学院校园生活 App：课表、喝水、洗衣、电费、成绩，一个 App 搞定。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f8fe">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1423">
 <style>
   :root{
-    --brand:#174B8E;
-    --brand-dark:#123B73;
-    --ink:#1a2233;
-    --muted:#5b6a82;
-    --bg:#f4f7fb;
-    --card:#ffffff;
-    --line:#dde5ef;
+    --ink:#142948; --muted:#4d627c; --blue:#1359bf; --primary:#135bc4;
+    --bg:#f4f8fe; --card:#fff; --line:#d9e3f0; --tint:#edf5ff;
+    --sea:#1783aa; --sky:#d6edff; --sun:#ffc464; --cloud:#fff;
+    --shadow:0 6px 22px #294f8408;
   }
-  @media (prefers-color-scheme: dark){
+  @media (prefers-color-scheme:dark){
     :root{
-      --ink:#e8edf5;
-      --muted:#9fb0c7;
-      --bg:#0d1522;
-      --card:#16233a;
-      --line:#263850;
+      --ink:#e8f1ff; --muted:#b0c1da; --blue:#8fc4ff; --primary:#175bbc;
+      --bg:#0b1423; --card:#132138; --line:#2b405d; --tint:#203552;
+      --sea:#76dce4; --sky:#1a365a; --sun:#fff3cf; --cloud:#375580;
+      --shadow:none;
     }
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:var(--bg);color:var(--ink);
-    -webkit-font-smoothing:antialiased;
+    font:1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;
+    overflow-wrap:anywhere;
   }
-  .wrap{max-width:640px;margin:0 auto;padding:48px 20px 40px}
-  header{text-align:center;margin-bottom:32px}
-  .logo{
-    width:84px;height:84px;margin:0 auto 16px;border-radius:20px;display:block;
-    box-shadow:0 10px 24px rgba(23,75,142,.28);
+  a{color:var(--blue);text-underline-offset:.22em}
+  a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+  [id]{scroll-margin-block-start:1.5rem}
+  .wrap{
+    width:min(1080px,92%);margin-inline:auto;padding-bottom:2.5rem;
+    display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;
   }
-  h1{font-size:30px;letter-spacing:.5px}
-  h1 .en{color:var(--brand);font-weight:600}
-  .tagline{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.6}
-  .meta{
-    margin-top:14px;display:inline-block;padding:5px 14px;border-radius:999px;
-    background:var(--card);border:1px solid var(--line);
-    color:var(--muted);font-size:13px;
-  }
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:24px 20px;margin-bottom:16px;
-  }
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit}
+  main>*{grid-column:1/-1;min-width:0}
+  main>.download,main>.install{grid-column:auto}
+  .topbar,.brand,nav,.release,.platform,.btn{display:flex;align-items:center}
+  .topbar{justify-content:space-between;gap:.75rem;padding-block:1rem;flex-wrap:wrap}
+  .brand{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;gap:.4rem}
+  .logo{width:3.35rem;height:3.35rem;margin-left:-.3rem}
+  nav{gap:clamp(.9rem,3vw,2.25rem);flex-wrap:wrap}
+  nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+  nav a{font-size:.94rem;font-weight:600;color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--blue);text-decoration:underline}
+  .hero{position:relative;isolation:isolate;padding:1.25rem 0 2.3rem}
+  h1{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.035em;font-weight:800;line-height:1.27}
+  h1 span{display:block;color:var(--blue)}
+  .tagline{font-size:1rem;color:var(--muted);margin-top:1.2rem}
+  .campus{position:absolute;right:0;bottom:0;width:53%;height:auto;z-index:-1}
+  .release{gap:.35rem 1rem;justify-content:space-between;flex-wrap:wrap;margin-top:.75rem}
+  .meta,.platform small,.sub,.feat span,.steps,footer{color:var(--muted)}
+  .meta{font-size:.9rem;font-variant-numeric:tabular-nums}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;
+    padding:clamp(1.1rem,2.5vw,1.75rem);box-shadow:var(--shadow)}
+  h2{font-size:1.35rem;line-height:1.4;letter-spacing:-.02em}
+  .platform{font-size:1.3rem;font-weight:750;gap:.55rem;margin-bottom:.3rem;flex-wrap:wrap}
+  .platform svg{width:1.4em;height:1.4em;fill:currentColor}
+  .platform small{font-weight:500;font-size:.875rem;margin-left:auto}
+  .download{display:grid;grid-template-rows:auto repeat(2,1fr);gap:.75rem}
   .btn{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    text-decoration:none;border-radius:12px;padding:16px 18px;margin-bottom:12px;
-    transition:transform .08s ease, box-shadow .08s ease;
+    justify-content:space-between;gap:.65rem;padding:.95rem 1.15rem;border:1px solid var(--line);
+    border-radius:.95rem;text-decoration:none;color:var(--ink);line-height:1.45;
   }
-  .btn:active{transform:scale(.99)}
-  .btn:last-child{margin-bottom:0}
-  .btn .name{font-size:17px;font-weight:700}
-  .btn .sub{font-size:13px;opacity:.85;margin-top:2px}
-  .btn .arrow{font-size:20px;font-weight:700}
-  .btn-proxy{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(23,75,142,.25)}
-  .btn-github{background:#24292f;color:#fff}
-  .btn-alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  @media (prefers-color-scheme: dark){.btn-github{background:#30363d}}
-  .platform{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+  .sub,.feat span,footer{text-wrap:balance}
+  .steps li{text-wrap:pretty}
+  .btn .name{font-size:1.06rem;font-weight:700}
+  .sub{display:block;font-size:.85rem;margin-top:.22rem}
+  .arrow{width:1.4rem;height:1.4rem;flex:none;line-height:1.15;text-align:center;font-size:1.2rem;font-weight:700}
+  .btn-proxy{background:var(--primary);color:white;border-color:transparent}
+  .btn-proxy .sub{color:#e5f0ff}
   .badge{
-    display:inline-block;background:#fff;color:var(--brand);
-    font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px;
+    display:inline-block;margin-left:.5rem;vertical-align:.12em;padding:.1rem .4rem;
+    background:#e4f4ff;color:#0e4b9f;font-weight:700;border-radius:.35rem;font-size:.74rem;
   }
-  h2{font-size:16px;margin-bottom:14px}
-  .feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .feat{background:var(--bg);border-radius:10px;padding:12px 14px}
-  .feat b{display:block;font-size:14px;margin-bottom:3px}
-  .feat span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
-  ol.steps{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}
-  ol.steps b{color:var(--ink)}
-  footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8;margin-top:8px}
-  footer a{color:var(--brand);text-decoration:none}
+  @media (hover:hover){
+    .btn:hover{background:var(--tint);border-color:var(--blue)}
+    .btn-proxy:hover{background:#094fae;border-color:transparent}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .btn,.arrow{transition:transform .18s}
+    .btn:hover .arrow{transform:translateY(2px)}
+    .btn:active{transform:scale(.99)}
+  }
+  #shortcuts{display:grid;gap:.3rem 2rem;grid-template-columns:1fr auto;align-items:center}
+  #shortcuts .platform{font-size:.88rem;line-height:1.4;color:var(--blue);margin:0}
+  #shortcuts .btn{grid-column:2;grid-row:1/4;background:var(--tint);color:var(--blue)}
+  #shortcuts .btn:hover{border-color:var(--blue)}
+  #shortcuts .sub{color:var(--muted)}
+  #shortcuts .steps{margin-top:.45rem}
+  .feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.65rem 2rem;margin-top:1.5rem}
+  .feat b{display:flex;align-items:center;gap:.55rem;font-size:1rem;color:var(--ink)}
+  .feat b::before{content:"";width:.25rem;height:1em;border-radius:.5rem;background:var(--blue)}
+  .feat:nth-child(4n+3) b::before,.feat:nth-child(4n) b::before{background:var(--sea)}
+  .feat span{display:block;margin-top:.4rem;font-size:.91rem;line-height:1.75}
+  .steps{padding-left:1.35rem;margin-top:1rem;font-size:.94rem;line-height:1.75}
+  .steps li+li{margin-top:.45rem}
+  .steps li::marker{font-weight:700;color:var(--blue)}
+  .steps b{color:var(--ink)}
+  footer{text-align:center;font-size:.86rem;padding-top:.85rem}
+  footer a{min-width:44px;justify-content:center;font-weight:600}
+  @media (max-width:58rem){
+    .wrap{gap:1rem}
+    .hero{padding-block:.8rem 1.8rem}
+    .campus{width:49%}
+    .tagline{max-width:50%;font-size:.93rem}
+    .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}
+    #shortcuts{grid-template-columns:1fr;gap:.5rem}
+    #shortcuts .btn{grid-column:auto;grid-row:auto;margin-top:.25rem}
+  }
+  @media (max-width:46rem){
+    .wrap{max-width:35rem;gap:.9rem}
+    main{grid-template-columns:minmax(0,1fr)}
+    .topbar{padding-block:.6rem;gap:.25rem}
+    .brand{font-size:1.05rem;gap:.18rem}
+    .logo{width:2.75rem;height:2.75rem}
+    nav{gap:.875rem}
+    nav a{font-size:.84rem}
+    nav a:first-child{display:none}
+    .hero{padding-block:.7rem .25rem}
+    h1{font-size:clamp(1.45rem,6.5vw,2rem)}
+    .campus{width:47%}
+    .tagline{font-size:.83rem;margin-top:.8rem;max-width:49%}
+    .release{margin-top:.5rem}
+    .meta{font-size:.8rem}
+    .card{border-radius:1.1rem}
+    h2,.platform{font-size:1.16rem}
+    .platform{margin-bottom:.05rem}
+    .platform small{font-size:.81rem}
+    .platform svg{width:1.3em;height:1.3em}
+    .download{grid-template-rows:auto}
+    .btn{padding:.85rem .95rem}
+    .btn .name{font-size:1rem}
+    .sub{font-size:.81rem}
+    .feat span{font-size:.94rem}
+  }
+  @media (max-width:30rem){
+    .feats{grid-template-columns:1fr;gap:.85rem;margin-top:1rem}
+    .feat{display:grid;grid-template-columns:5.7rem 1fr;gap:.7rem;align-items:baseline}
+    .feat+.feat{border-top:1px solid var(--line);padding-top:.85rem}
+    .feat b{font-size:.95rem;gap:.4rem}
+    .feat span{margin:0;font-size:.9rem}
+  }
+  @media (max-width:22rem){
+    nav a[href="#features"]{display:none}
+    .campus{display:none}
+    .tagline{max-width:none}
+    .btn{padding:.75rem}
+  }
+  @media (forced-colors:active){
+    .btn,.card{border:1px solid ButtonText}
+    .campus{display:none}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <img class="logo" src="logo.png" alt="泥石 App 图标">
-    <h1>泥石 <span class="en">Nishi</span></h1>
-    <p class="tagline">郑州师范学院校园生活 App<br>课表 · 喝水 · 洗衣 · 电费 · 成绩，一个 App 搞定</p>
-    <div class="meta" id="meta">当前版本 v1.2.1 · Android 与 iOS</div>
+  <header class="topbar">
+    <div class="brand"><img class="logo" src="logo.png" width="54" height="54" alt="">泥石 Nishi</div>
+    <nav aria-label="页面导航">
+      <a href="#downloads">下载应用</a>
+      <a href="#shortcuts">快捷指令</a>
+      <a href="#features">功能一览</a>
+      <a href="#install">安装指南</a>
+    </nav>
   </header>
 
-  <div class="card">
-    <div class="platform">ANDROID</div>
-    <a class="btn btn-proxy" id="btn-proxy" href="https://gh-proxy.com/https://github.com/gulijushi-svg/nishi/releases/download/v1.0.1/nishi-1.0.1-wash-login-fix-release.apk">
+  <main>
+  <section class="hero" aria-labelledby="intro">
+    <h1 id="intro">下节课在哪儿上？<span>哪台洗衣机空着？</span></h1>
+    <p class="tagline">郑州师范学院校园助手<br>学生开发，非学校官方应用</p>
+    <svg class="campus" viewBox="0 0 580 266" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--bg)"/>
+        </linearGradient>
+        <linearGradient id="lawn" x2=".9" y2=".35">
+          <stop stop-color="#88dfcd"/><stop offset="1" stop-color="#23a6b0"/>
+        </linearGradient>
+        <pattern id="windows" width="24" height="25" patternUnits="userSpaceOnUse" x="5" y="14">
+          <path fill="#5a91d8" d="M0 0h14v16H0z"/><path fill="#bbdcfc" d="M6 0h2v16H6z"/>
+        </pattern>
+        <g id="tree">
+          <path d="M0 0c-36 0-15-68 0-68S36 0 0 0" fill="currentColor"/>
+          <path d="M0 14v-54M0-10l-10-13M0-20l9-11" fill="none" stroke="#166a8b" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="wing">
+          <path fill="#cee6ff" d="M0 0h147v81H0z"/>
+          <path fill="#9bc5f5" d="M126 0h21v81h-21z"/>
+          <path fill="url(#windows)" d="M5 12h112v66H5z"/>
+          <path fill="#3379cc" d="M-6 0h153v7H-6z"/>
+        </g>
+      </defs>
+      <path d="M26 214Q1 125 107 119C139 37 177 51 232 57 325-21 445 9 479 92Q566 99 556 213Z" fill="url(#sky)"/>
+      <circle cx="409" cy="78" r="40" fill="var(--sun)"/>
+      <path fill="var(--cloud)" d="M50 89q0-14 20-14 10-24 33-10 19-7 30 11 19 0 22 13Zm377-12q5-15 26-15 17-29 40-8 22-4 27 12 15-4 24 11Z"/>
+      <path stroke="#5590cb" stroke-width="2.8" fill="none" stroke-linecap="round" d="M164 40q10-2 15 6 5-12 16-14m18 40q7-2 11 4 2-8 10-10"/>
+      <path fill="#9ccdf3" d="M34 213Q100 108 213 169T406 151Q476 117 551 218Z"/>
+      <path fill="#6ac6c3" d="M30 222q8-42 37-34 22-31 42-10 32-27 63 12h214q76-29 81-11 31-24 49 9 27-8 40 32Z"/>
+      <use href="#wing" transform="translate(134 133)"/>
+      <use href="#wing" transform="translate(464 133)scale(-1 1)"/>
+      <path fill="#e8f5ff" d="M254 90h90v125h-90z"/>
+      <path fill="#bbdafc" d="M325 90h19v125h-19z"/>
+      <path fill="#105598" d="M299 20v31h-2V20zM246 88l52-43 54 43v6H246z"/>
+      <path fill="#2a80d9" d="M246 88l52-43 32 43z"/>
+      <path fill="#3b8ce1" d="M299 19q10-6 25 1v13q-14-6-25-1z"/>
+      <circle cx="298" cy="119" r="19" fill="#fff" stroke="#2974c4" stroke-width="4"/>
+      <path fill="none" stroke="#15588e" stroke-width="3" stroke-linecap="round" d="M298 107v12l9 5"/>
+      <path fill="#2067b7" d="M271 211v-33a27 27 0 0 1 54 0v33z"/>
+      <path fill="#16477c" d="M280 211v-27a18 18 0 0 1 36 0v27z"/>
+      <path fill="#a5d2f9" d="M263 205h70v6h-70zM255 212h86v6h-86z"/>
+      <path fill="url(#lawn)" d="M11 224q130-30 276-5 150-23 276 6-198 72-552-1"/>
+      <path fill="#ddf8ff" d="M278 219h29q-43 17 67 36l-102-1q-62-17 6-35"/>
+      <use href="#tree" color="#39adad" transform="translate(122 199)scale(1.2)"/>
+      <use href="#tree" color="#77d9bc" transform="translate(89 210)scale(.77)"/>
+      <use href="#tree" color="#26a0ad" transform="translate(458 199)scale(1.45)"/>
+      <use href="#tree" color="#7edcc2" transform="translate(491 204)"/>
+      <path fill="#188a9d" d="M36 223q8-16 32-10 12-11 27 3 16-15 36 1 24-17 45 7Zm396 2q8-16 26-9 14-14 33 0 24-14 39 9Z"/>
+    </svg>
+  </section>
+
+  <div class="release" id="downloads">
+    <h2>下载应用</h2>
+    <div class="meta" id="meta">当前版本 v1.3.2 · Android 与 iOS</div>
+  </div>
+
+  <div role="region" class="card download" aria-labelledby="android">
+    <h2 class="platform" id="android">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <path d="M1 21A13 13 0 0 1 27 21H1ZM7 16a1.4 1.4 0 1 0 2.8 0A1.4 1.4 0 1 0 7 16ZM18.2 16a1.4 1.4 0 1 0 2.8 0A1.4 1.4 0 1 0 18.2 16Z" fill-rule="evenodd"/>
+        <path d="M8 10 5 5m15 5 3-5" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+      </svg>
+      Android <small>APK 安装包</small>
+    </h2>
+    <a class="btn btn-proxy" id="btn-proxy" href="https://gh-proxy.com/https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-1.3.2-release.apk">
       <span>
         <span class="name">加速下载</span><span class="badge">国内推荐</span>
-        <div class="sub" id="sub-proxy">经加速节点下载，速度快</div>
+        <span class="sub" id="sub-proxy">经加速节点下载，速度快</span>
       </span>
-      <span class="arrow">↓</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
     </a>
-    <a class="btn btn-github" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.0.1/nishi-1.0.1-wash-login-fix-release.apk">
+    <a class="btn btn-github" id="btn-github" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-1.3.2-release.apk">
       <span>
         <span class="name">从 GitHub 直连下载</span>
-        <div class="sub" id="sub-github">海外节点 / 备用线路</div>
+        <span class="sub" id="sub-github">海外节点 / 备用线路</span>
       </span>
-      <span class="arrow">↓</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
     </a>
   </div>
 
-  <div class="card">
-    <div class="platform">IOS · 17.0 及以上</div>
-    <a class="btn btn-proxy" id="btn-ios-sideload" href="downloads/nishi-ios-1.2.1-sideload.ipa">
+  <div role="region" class="card download" aria-labelledby="ios">
+    <h2 class="platform" id="ios">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+        <path d="M14 7c-.3-3 2.7-5.7 5.6-6-.2 3.2-2.8 6-5.6 6Zm9.5 3.3c-5 3-3.3 9 .8 10.1-1.4 3.4-3.5 6.5-5.8 6.5-1.9 0-2.4-1.1-4.5-1.1s-2.7 1.2-4.5 1.1C7 26.8 3 20.9 3 15.6c0-4.8 3.1-8 6.9-8 1.9 0 3.3 1.1 4.3 1.1 1.1 0 3-1.3 5-1.2a6.4 6.4 0 0 1 4.3 2.8Z"/>
+      </svg>
+      iOS <small>iOS 17.0 及以上</small>
+    </h2>
+    <a class="btn btn-proxy" id="btn-ios-sideload" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-ios-1.3.2-sideload.ipa">
       <span>
         <span class="name">自签安装包</span><span class="badge">推荐</span>
-        <div class="sub" id="sub-ios-sideload">v1.2.1 · 3.5 MB · 免费 Apple ID 自签</div>
+        <span class="sub" id="sub-ios-sideload">v1.3.2 · 主 App，不含小组件；安装前需签名</span>
       </span>
-      <span class="arrow">↓</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
     </a>
-    <a class="btn btn-alt" id="btn-ios-unsigned" href="downloads/nishi-ios-1.2.1-unsigned.ipa">
+    <a class="btn btn-alt" id="btn-ios-unsigned" href="https://github.com/gulijushi-svg/nishi/releases/download/v1.3.2/nishi-ios-1.3.2-unsigned.ipa">
       <span>
         <span class="name">完整版</span>
-        <div class="sub" id="sub-ios-unsigned">v1.2.1 · 4.2 MB · 含小组件，适合巨魔或企业证书</div>
+        <span class="sub" id="sub-ios-unsigned">v1.3.2 · 含小组件；安装前需签名</span>
       </span>
-      <span class="arrow">↓</span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
     </a>
   </div>
 
-  <div class="card">
+  <section class="card" id="shortcuts" aria-labelledby="shortcuts-title">
+    <div class="platform">iPhone · 快捷指令</div>
+    <h2 id="shortcuts-title">校园喝水与洗衣</h2>
+    <a class="btn btn-proxy" href="downloads/nishi-campus-shortcuts.zip" download>
+      <span><span class="name">下载四条已签名快捷指令</span>
+      <span class="sub" style="display:block">喝水 · 洗衣 · 洗衣进度 · 校园生活设置（ZIP）</span></span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+    <ol class="steps">
+      <li>下载后在 iPhone 的「文件」App 解压，逐个打开 <b>.shortcut</b> 文件并添加。</li>
+      <li>先运行 <b>校园生活设置</b>，再使用喝水或洗衣。首次使用建议先查设备状态。</li>
+    </ol>
+  </section>
+
+  <div class="card" id="features">
     <h2>功能一览</h2>
     <div class="feats">
-      <div class="feat"><b>课表同步</b><span>直连教务系统导入课表，上课提醒不迟到</span></div>
-      <div class="feat"><b>喝水洗衣</b><span>扫码启动饮水机、洗衣机，告别排队找码</span></div>
-      <div class="feat"><b>宿舍电费</b><span>剩余电量随时查，电量过低自动提醒</span></div>
-      <div class="feat"><b>成绩查询</b><span>按学期看成绩、均分、绩点和总学分</span></div>
+      <div class="feat"><b>今日课程</b><span>首页看下一节课的时间和教室，点开课程就能记笔记。</span></div>
+      <div class="feat"><b>课表同步</b><span>从教务系统或学习通导入课表，隐藏的课程可以单独恢复。</span></div>
+      <div class="feat"><b>校园喝水</b><span>泥石确认设备空闲后才会启动，水温在饮水机上选。</span></div>
+      <div class="feat"><b>自助洗衣</b><span>扫码或输入编号选洗衣机，下单前核对套餐和洗护用品。</span></div>
+      <div class="feat"><b>学习通待办</b><span>查看作业和考试的截止时间，调课、停课通知单独列出。</span></div>
+      <div class="feat"><b>成绩与考试</b><span>考前查时间和考场，考后按学期看成绩、学分和绩点。</span></div>
+      <div class="feat"><b>宿舍电费</b><span>查宿舍还剩几度电，也能看已用电量和供电状态。</span></div>
+      <div class="feat"><b>PU 口袋</b><span>查活动日历、报名、签到，还能申请第二课堂学分认定。</span></div>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card install" id="install">
     <h2>Android 安装</h2>
     <ol class="steps">
       <li>点上方按钮下载 <b>APK 安装包</b></li>
@@ -144,7 +314,7 @@
     </ol>
   </div>
 
-  <div class="card">
+  <div class="card install">
     <h2>iOS 安装</h2>
     <ol class="steps">
       <li>系统需 <b>iOS 17.0</b> 及以上</li>
@@ -152,6 +322,7 @@
       <li>巨魔（TrollStore）或已配置 App Group 的证书请下载<b>完整版</b>，可使用桌面小组件</li>
     </ol>
   </div>
+  </main>
 
   <footer>
     本应用为郑州师范学院学生自制，与学校官方无关<br>
@@ -177,7 +348,7 @@ function fmtDate(iso){
   fetch('https://api.github.com/repos/gulijushi-svg/nishi/releases/latest')
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(rel){
-      var apk = (rel.assets||[]).filter(function(a){ return /\.apk$/i.test(a.name); })[0];
+      var apk = (rel.assets||[]).filter(function(a){ return /^nishi-[0-9]+\.[0-9]+\.[0-9]+-release\.apk$/i.test(a.name); })[0];
       if(apk){
         document.getElementById('btn-github').href = apk.browser_download_url;
         document.getElementById('btn-proxy').href = PROXY_PREFIX + apk.browser_download_url;
