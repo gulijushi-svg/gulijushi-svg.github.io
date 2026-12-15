@@ -184,6 +184,11 @@ dd { color:var(--muted); margin-top:.2rem }
 .shortcut-card li + li { margin-top:.35rem }
 .shortcut-card .button { margin-top:auto; width:fit-content }
 .shortcut-card ol:last-of-type,.shortcut-card .shortcut-tip { margin-bottom:1rem }
+.shortcut-card .wifi-download { margin-top:1rem }
+.shortcut-card .wifi-steps { margin-block:1.1rem .65rem }
+.shortcut-card .wifi-steps li + li { margin-top:.78rem }
+.shortcut-card .wifi-steps strong { font-weight:630 }
+.shortcut-card .shortcut-tip a { text-decoration:underline; text-underline-offset:.18em }
 @media(max-width:680px) { .shortcut-library { grid-template-columns:1fr } }
 .setup { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.6rem,4vw,4rem); margin-top:clamp(2.5rem,4.5vw,4.2rem); list-style:none; counter-reset:setup }
 .setup li { counter-increment:setup; position:relative; padding-top:1.1rem; border-top:1px solid var(--line) }
@@ -495,11 +500,16 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
         <a class="button" href="downloads/nishi-pickup.shortcut?v=1debb9c5" download>下载取件助手 <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
       </section>
       <section class="shortcut-card" id="campus-wifi" aria-labelledby="campus-wifi-title">
-        <h3 id="campus-wifi-title">校园网</h3>
-        <p>用于郑州师范学院校园网认证。</p>
-        <ol><li>连接 <code>ZZSFXY</code> Wi-Fi。</li><li>添加「校园网」，按提示填学号和校园网密码，再运行。</li></ol>
-        <p class="shortcut-tip">旧版认证入口使用 HTTP。遇到异常请用学校的认证页；别分享填好账号的副本。</p>
-        <a class="button" href="downloads/nishi-campus-wifi.shortcut?v=978b2ab9" download>下载校园网 <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <h3 id="campus-wifi-title">校园网自动登录</h3>
+        <p>设置一次，以后 iPhone 加入 <code>ZZSFXY</code> 时就会运行校园网认证。</p>
+        <a class="button wifi-download" href="downloads/nishi-campus-wifi.shortcut?v=978b2ab9" download>下载校园网快捷指令 <svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+        <ol class="wifi-steps">
+          <li><strong>下载并添加。</strong> 在 iPhone 上打开下载的文件，点「添加快捷指令」，按提示填写学号和校园网密码。</li>
+          <li><strong>连上校园 Wi-Fi。</strong> 到校后，去「设置」→「无线局域网」加入 <code>ZZSFXY</code>，打开该网络的「自动加入」，再手动运行一次「校园网」，按提示允许所需权限。</li>
+          <li><strong>设置连接时立即运行。</strong> 打开「快捷指令」→「自动化」→「＋」（首次可能显示「新建自动化」）→「无线局域网」（Wi-Fi）。网络只选 <code>ZZSFXY</code>，若有触发条件，选「已加入网络」，再选「立即运行」，点「下一步」。</li>
+          <li><strong>绑定「校园网」并测试。</strong> 在下一页选现有的「校园网」。如果只看到「新建空白自动化」，就添加「运行快捷指令」动作，再选「校园网」并保存。断开再连一次 <code>ZZSFXY</code>，确认不用点通知就能自动认证。</li>
+        </ol>
+        <p class="shortcut-tip">无线局域网自动化的「立即运行」需要 iOS 17 或更新版本。当前认证入口使用 HTTP，遇到异常请用学校认证页；别分享填好账号的副本。<a href="https://support.apple.com/zh-cn/111098">Apple 说明</a></p>
       </section>
     </div>
   </section>
