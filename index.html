@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>泥石 Nishi · 郑州师范学院校园助手</title>
-<meta name="description" content="泥石 Nishi 是郑州师范学院学生开发的非官方校园助手。查课表、看待办、接水洗衣，下载 Android、iOS、HarmonyOS 应用和 iPhone 校园快捷指令。">
+<meta name="description" content="泥石 Nishi 是郑州师范学院学生开发的非官方校园助手。查课表、看待办、接水洗衣，支持网页版（PWA）即开即用，也可下载 Android、iOS、HarmonyOS 应用和 iPhone 校园快捷指令。">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="color-scheme" content="light dark">
@@ -166,6 +166,18 @@ dd { color:var(--muted); margin-top:.2rem }
 .package small { display:block; font-size:.87rem; margin-top:.26rem; font-weight:420; color:var(--muted) }
 .package .icon { width:2.45rem; height:2.45rem; padding:.6rem; border-radius:50%; background:var(--ice); color:var(--blue) }
 .platform .text-link { font-size:.94rem; margin-top:.5rem; width:fit-content }
+.web-banner {
+  margin-top:clamp(1.2rem,2.4vw,2rem);
+  padding:clamp(1.4rem,2.6vw,2.2rem) clamp(1.65rem,3vw,2.85rem);
+  background:var(--paper); border-radius:1.65rem;
+  display:flex; align-items:center; justify-content:space-between; gap:1.2rem 2rem; flex-wrap:wrap;
+}
+.web-banner-copy h3 { display:flex; align-items:center; gap:.38em; font-size:clamp(1.45rem,2.1vw,1.85rem); font-weight:645 }
+.web-banner-copy h3 .icon { width:1em; height:1em; color:var(--blue); stroke-width:2 }
+.web-banner-copy p { margin-top:.38rem; color:var(--muted); font-size:.95rem }
+.web-banner-actions { display:flex; align-items:center; gap:.85rem 1.4rem; flex-wrap:wrap }
+.web-banner-actions .button { min-height:2.85rem; padding:.58rem 1.35rem; font-size:.98rem }
+.web-banner-actions .text-link { font-size:.94rem }
 
 /* The local folder must be in place before the shortcut archive is used. */
 .shortcut-head { text-align:center }
@@ -213,6 +225,7 @@ code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacin
 .manual h3 { font-size:1.35rem; letter-spacing:-.02em }
 .manual ol { padding-left:1.4rem; color:var(--muted); max-width:44rem }
 .manual li+li { margin-top:.5rem }
+.manual a { display:inline; color:var(--blue); text-decoration:underline; text-underline-offset:.18em }
 footer { background:var(--surface); color:var(--muted); font-size:.88rem; padding:1.3rem 0 }
 footer .wrap { justify-content:space-between; gap:.4rem 1.2rem; flex-wrap:wrap }
 footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
@@ -224,7 +237,7 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
     --blue:#81b9ff; --action:#0865dc; --hover:#0a5bc8; --ice:#192942;
     --glow:#325880; --shine:linear-gradient(115deg,#76a7ff,#76dcff);
   }
-  .platform { background:#222630 }
+  .platform,.web-banner { background:#222630 }
   .story-art { background:linear-gradient(125deg,#253858,#4c7eb9) }
   .story-art time { color:#d4e8ff }
   #noon .story-art { background:linear-gradient(125deg,#0c414c,#257e8e) }
@@ -275,6 +288,8 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
   .download-section .section-heading { gap:.6rem }
   .package { min-height:5.3rem; font-size:1.05rem }
   .platform p,#meta { font-size:.9rem }
+  .web-banner { padding:1.4rem 1.5rem }
+  .web-banner-actions { width:100%; gap:.75rem 1.25rem }
   .shortcut-head { text-align:left }
   .shortcut-head h2 { font-size:clamp(1.7rem,8.05vw,2.45rem); padding:0 }
   .shortcut-head>p:last-child { text-wrap:balance }
@@ -331,6 +346,7 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
     <symbol id="sunrise" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 8V3m-7 9-2-2m16 2 2-2"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 0 0 18M12 3a13.5 13.5 0 0 1 0 18"/></symbol>
   </defs>
 </svg>
 <header>
@@ -338,6 +354,7 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
     <a class="brand" href="#top"><img src="logo.png" alt="" width="44" height="44">泥石 <span>Nishi</span></a>
     <nav aria-label="页面导航">
       <a class="wide" href="#features">功能一览</a>
+      <a href="https://app.nishiapp.app/">网页版</a>
       <a href="#shortcuts">快捷指令</a>
       <a class="wide" href="#install">安装指南</a>
       <a class="wide" href="https://github.com/gulijushi-svg/nishi">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
@@ -353,6 +370,7 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
       <p class="lead">下节课在哪儿？哪台洗衣机空着？<span>打开泥石就知道。</span></p>
       <div class="actions">
         <a class="button" href="#downloads">下载泥石 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="text-link" href="https://app.nishiapp.app/">打开网页版 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         <a class="text-link" href="#shortcuts">iPhone 快捷指令 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
       </div>
     </div>
@@ -462,6 +480,16 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
           <a class="text-link" href="#install-harmony">HarmonyOS 安装指南 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
         </section>
       </div>
+      <section class="web-banner" id="web-pwa" aria-labelledby="web-pwa-title">
+        <div class="web-banner-copy">
+          <h3 id="web-pwa-title"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg>网页版（PWA）</h3>
+          <p>无需下载安装，手机与电脑浏览器打开即用，也可以添加到主屏幕。</p>
+        </div>
+        <div class="web-banner-actions">
+          <a class="button" href="https://app.nishiapp.app/">打开网页版 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="text-link" href="#install-web">添加到主屏幕 <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -549,12 +577,20 @@ footer .wrap>div { gap:1.55rem; flex-wrap:wrap }
         <li>点「开始测试」进入详情后下载安装。当前公开测试版本为 1.3.2。审核完成前，测试页会显示「未到开始测试时间」。</li>
       </ol>
     </div>
+    <div class="manual" id="install-web">
+      <h3>网页版（PWA）</h3>
+      <ol>
+        <li>用 Safari、Chrome 或 Edge 打开 <a href="https://app.nishiapp.app/">app.nishiapp.app</a>，无需下载安装包即可直接使用。</li>
+        <li>需要桌面图标时：iPhone / iPad 在 Safari 点「分享」→「添加到主屏幕」；Android 在 Chrome / Edge 菜单点「安装应用」或「添加到主屏幕」。</li>
+      </ol>
+    </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <p>泥石 Nishi 由郑州师范学院学生开发，非学校官方应用。</p>
     <div>
+      <a href="https://app.nishiapp.app/">网页版 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <a href="https://github.com/gulijushi-svg/nishi">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <a href="https://gitee.com/gulijushi/nishi">Gitee <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <a href="#top">回到顶部 <svg class="icon" aria-hidden="true" style="transform:rotate(180deg)"><use href="#down"/></svg></a>
